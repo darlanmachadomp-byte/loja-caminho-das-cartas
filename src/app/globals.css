@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Paleta "papel claro, tinta violeta": o fundo neutro deixa as capas como protagonistas */
+:root {
+  --ink: #17122b;
+  --ink-deep: #0f0b1f;
+  --paper: #f4efe6;
+  --parch: #e9e1d2;
+  --amber: #f2b84b;
+  --violet: #4a33b8;
+  --gold: #8a5a0b;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 { letter-spacing: -0.02em; }
+
+/* Âncoras não ficam escondidas atrás do cabeçalho fixo */
+section[id] { scroll-margin-top: 88px; }
+
+/* Capa com lombada sutil (efeito de livro) */
+.book-frame {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px -12px rgba(23, 18, 43, 0.45), 0 8px 16px -8px rgba(23, 18, 43, 0.35);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  background: #1d1638;
+}
+.book-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 3%, rgba(0,0,0,0.16) 6%, rgba(255,255,255,0) 12%);
+  pointer-events: none;
+}
+
+/* Palco das capas nos cards */
+.cover-stage {
+  background: radial-gradient(120% 90% at 50% 100%, #ded3bf 0%, #e9e1d2 55%, #eee7da 100%);
+}
+.group:hover .book-frame { transform: translateY(-4px); }
+
+/* Órbita decorativa atrás das capas do topo */
+.orbit {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px dashed rgba(23, 18, 43, 0.16);
+  pointer-events: none;
+}
+
+/* Rolagem horizontal sem barra (chips de tema no celular) */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .book-frame, .group:hover .book-frame { transition: none; transform: none; }
+}

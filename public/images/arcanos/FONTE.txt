@@ -1,0 +1,10 @@
+Imagens das 78 cartas do Tarot Rider-Waite, desenhadas por Pamela Colman Smith
+(edição original de 1909/1910). Domínio público.
+
+Fonte: Wikimedia Commons.
+- Arcanos Maiores: arquivos "RWS Tarot 00 Fool.jpg" a "RWS Tarot 21 World.jpg".
+- Arcanos Menores: arquivos "Wands01.jpg" a "Wands14.jpg" (Paus), "Cups01.jpg" a "Cups14.jpg" (Copas),
+  "Swords01.jpg" a "Swords14.jpg" (Espadas) e "Pents01.jpg" a "Pents14.jpg" (Ouros).
+  Ordem em cada naipe: 01 Ás, 02 a 10, 11 Pajem, 12 Cavaleiro, 13 Rainha, 14 Rei.
+
+Reduzidas para 440 px (página da carta) e 160 px (arquivos -mini, usados nas grades) em webp.
