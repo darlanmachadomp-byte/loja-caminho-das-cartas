@@ -1,7 +1,7 @@
-import type { Artigo } from "./types";
+import type { Artigo, ArtigoResumo } from "./types";
 import { numerologia2027 } from "./numerologia-2027";
 
-export type { Artigo } from "./types";
+export type { Artigo, ArtigoResumo } from "./types";
 
 export const ARTIGOS_BASE = "/artigos";
 
@@ -11,3 +11,17 @@ export const ARTIGOS: Artigo[] = [numerologia2027];
 export const urlArtigo = (a: Artigo) => `${ARTIGOS_BASE}/${a.slug}`;
 
 export const findArtigo = (slug: string) => ARTIGOS.find((a) => a.slug === slug);
+
+// Os artigos mais recentes, só com o que o card da página inicial precisa.
+export const ultimosArtigos = (quantos = 3): ArtigoResumo[] =>
+  [...ARTIGOS]
+    .sort((a, b) => b.publicado.localeCompare(a.publicado))
+    .slice(0, quantos)
+    .map((a) => ({
+      href: urlArtigo(a),
+      categoria: a.categoria,
+      titulo: a.titulo,
+      resumo: a.resumo,
+      minutosLeitura: a.minutosLeitura,
+      imagem: { src: a.imagem.src, alt: a.imagem.alt, largura: a.imagem.largura, altura: a.imagem.altura },
+    }));

@@ -24,3 +24,13 @@ export type Artigo = {
   produto: { id: string; eyebrow: string; titulo: string; texto: string; botao: string };
   Corpo: ComponentType;
 };
+
+// Versão leve do artigo, para o bloco "últimos artigos" da página inicial.
+export type ArtigoResumo = {
+  href: string;
+  categoria: string;
+  titulo: string;
+  resumo: string;
+  minutosLeitura: number;
+  imagem: { src: string; alt: string; largura: number; altura: number };
+};

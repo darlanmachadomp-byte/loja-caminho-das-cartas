@@ -20,6 +20,8 @@ import HeroBanners from "@/components/HeroBanners";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import CartaDoDia from "@/components/CartaDoDia";
+import UltimosArtigos from "@/components/artigos/UltimosArtigos";
+import type { ArtigoResumo } from "@/data/artigos/types";
 import {
   ArrowIcon,
   BagIcon,
@@ -33,7 +35,7 @@ import {
 
 const ALL = "Todos";
 
-export default function Storefront() {
+export default function Storefront({ artigos = [] }: { artigos?: ArtigoResumo[] }) {
   const [lang, setLang] = useLang();
   const t = UI_TEXT[lang];
 
@@ -423,6 +425,9 @@ export default function Storefront() {
 
         {/* ================= CARTA DO DIA (assinatura) ================= */}
         <CartaDoDia lang={lang} />
+
+        {/* ================= ÚLTIMOS ARTIGOS (só em português, como os artigos) ================= */}
+        {lang === "pt" && <UltimosArtigos artigos={artigos} />}
 
         {/* ================= AVALIAÇÕES ================= */}
         {reviews.length > 0 && (
