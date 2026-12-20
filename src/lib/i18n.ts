@@ -189,7 +189,7 @@ export const UI_TEXT = {
     heroEyebrow: "Loja de e-books esotéricos",
     heroTitulo: "Guias práticos para ler os sinais do seu caminho.",
     heroSub:
-      "Tarô, quiromancia, numerologia, astrologia e cristais em e-books ilustrados. Compre, baixe o PDF e comece a praticar hoje, no celular ou impresso.",
+      "Tarô, astrologia, quiromancia, numerologia e espiritualidade em e-books ilustrados. Compre, baixe o PDF e comece a praticar hoje, no celular ou impresso.",
     heroCta: "Ver a coleção",
     heroCta2: "Conhecer o combo",
     statGuias: "guias ilustrados",
@@ -234,7 +234,7 @@ export const UI_TEXT = {
     verCombo: "Ver o combo",
     duvidasEyebrow: "Dúvidas",
     footerTagline:
-      "Guias práticos de tarô, quiromancia, numerologia, astrologia e cristais, em PDF ilustrado.",
+      "Guias práticos de tarô, astrologia, quiromancia, numerologia e espiritualidade, em PDF ilustrado.",
     footerLoja: "Loja",
     footerAjuda: "Ajuda",
     economize: (v: string) => `Economize ${v}`,
@@ -394,7 +394,7 @@ export const UI_TEXT = {
     heroEyebrow: "Tienda de e-books esotéricos",
     heroTitulo: "Guías prácticas para leer las señales de tu camino.",
     heroSub:
-      "Tarot, quiromancia, numerología, astrología y cristales en e-books ilustrados. Compra, descarga el PDF y empieza a practicar hoy, en el celular o impreso.",
+      "Tarot, astrología, quiromancia, numerología y espiritualidad en e-books ilustrados. Compra, descarga el PDF y empieza a practicar hoy, en el celular o impreso.",
     heroCta: "Ver la colección",
     heroCta2: "Conocer el combo",
     statGuias: "guías ilustradas",
@@ -439,7 +439,7 @@ export const UI_TEXT = {
     verCombo: "Ver el combo",
     duvidasEyebrow: "Dudas",
     footerTagline:
-      "Guías prácticas de tarot, quiromancia, numerología, astrología y cristales, en PDF ilustrado.",
+      "Guías prácticas de tarot, astrología, quiromancia, numerología y espiritualidad, en PDF ilustrado.",
     footerLoja: "Tienda",
     footerAjuda: "Ayuda",
     economize: (v: string) => `Ahorra ${v}`,

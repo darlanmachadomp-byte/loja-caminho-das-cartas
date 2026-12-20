@@ -17,9 +17,9 @@ const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "O Caminho das Cartas — E-books de Tarot, Quiromancia, Numerologia, Astrologia e Cristais em PDF",
+  title: "O Caminho das Cartas — E-books de Tarot, Astrologia, Quiromancia, Numerologia e Espiritualidade em PDF",
   description:
-    "Loja oficial O Caminho das Cartas: e-books esotéricos ilustrados de Tarot, Quiromancia, Numerologia, Astrologia, Cristais e Projeção Astral em PDF, com acesso imediato.",
+    "Loja oficial O Caminho das Cartas: e-books esotéricos ilustrados de Tarot, Astrologia, Quiromancia, Numerologia e Espiritualidade em PDF, com acesso imediato.",
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     siteName: "O Caminho das Cartas",
     title: "O Caminho das Cartas — E-books de Tarot e Quiromancia em PDF",
     description:
-      "Explore a coleção oficial de e-books ilustrados de Tarot, Quiromancia e Cristais do selo O Caminho das Cartas. Acesso imediato em PDF.",
+      "Explore a coleção oficial de e-books ilustrados de Tarot, Astrologia, Quiromancia, Numerologia e Espiritualidade do selo O Caminho das Cartas. Acesso imediato em PDF.",
     images: [{ url: "/images/cover_100_tiragens.jpg", alt: "O Caminho das Cartas" }],
   },
   robots: {
