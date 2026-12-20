@@ -368,7 +368,7 @@ export default function ProductPageClient({
                     onClick={() => setLightboxIdx(idx)}
                     className="group snap-start shrink-0 basis-full sm:basis-[calc((100%-24px)/2)] lg:basis-[calc((100%-72px)/4)] text-left flex flex-col gap-3 rounded-2xl bg-card border border-line hover:border-ink/30 p-2 sm:p-3 transition-colors"
                   >
-                    <div className="w-full aspect-[1/1.414] rounded-xl overflow-hidden bg-paper border border-line relative">
+                    <div className="w-full aspect-[1/1.414] rounded-lg sm:rounded overflow-hidden bg-paper border border-line relative">
                       {page.image ? (
                         <img
                           src={page.image}
@@ -514,7 +514,7 @@ export default function ProductPageClient({
                   return (
                     <article key={rel.id} className="group flex flex-col rounded-2xl bg-card border border-line overflow-hidden hover:shadow-soft transition-shadow">
                       <Link href={`/produto/${rel.id}`} className="cover-stage relative flex items-start justify-center aspect-[4/5] overflow-hidden px-4 pt-12 sm:pt-16">
-                        <span className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 inline-flex items-center h-6 px-3 rounded-full bg-amber text-ink text-xs font-bold">
+                        <span className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 inline-flex items-center h-6 px-3 rounded bg-amber text-ink text-xs font-bold">
                           {rel.badge}
                         </span>
                         <BookCover book={rel} sizeClass="w-[84%] aspect-[2/3] shrink-0" />
@@ -538,7 +538,7 @@ export default function ProductPageClient({
                           <div className="flex items-center gap-2">
                             <Link
                               href={`/produto/${rel.id}`}
-                              className="flex-1 h-11 rounded-full bg-ink text-white text-sm font-semibold inline-flex items-center justify-center hover:bg-ink-soft transition-colors"
+                              className="flex-1 h-11 rounded bg-ink text-white text-sm font-semibold inline-flex items-center justify-center hover:bg-ink-soft transition-colors"
                             >
                               {t.verDetalhes}
                             </Link>
@@ -547,7 +547,7 @@ export default function ProductPageClient({
                               onClick={() => toggleCart(rel.id)}
                               aria-label={relInCart ? t.removerSacolaAria : t.addSacolaAria}
                               aria-pressed={relInCart}
-                              className={`shrink-0 w-11 h-11 rounded-full border inline-flex items-center justify-center transition-colors ${
+                              className={`shrink-0 w-11 h-11 rounded border inline-flex items-center justify-center transition-colors ${
                                 relInCart ? "bg-amber border-amber text-ink" : "border-line text-ink hover:border-ink"
                               }`}
                             >

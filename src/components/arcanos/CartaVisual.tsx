@@ -2,7 +2,7 @@
 // Mostra o número romano e o nome, no visual escuro com dourado da loja.
 const TAMANHOS = {
   sm: { box: "w-16 sm:w-20 p-1 rounded-xl", inner: "rounded-lg py-2 px-1 gap-1", num: "text-xs", orn: "w-6 h-6 text-[10px]", nome: "text-[7px] sm:text-[8px] tracking-[0.08em]" },
-  md: { box: "w-24 sm:w-28 p-1.5 rounded-2xl", inner: "rounded-xl py-3 px-2 gap-2", num: "text-sm", orn: "w-8 h-8 text-xs", nome: "text-[9px] tracking-[0.12em]" },
+  md: { box: "w-24 sm:w-28 p-1.5 rounded-2xl", inner: "rounded-[10px] py-3 px-2 gap-2", num: "text-sm", orn: "w-8 h-8 text-xs", nome: "text-[9px] tracking-[0.12em]" },
   lg: { box: "w-44 xl:w-52 p-2 rounded-3xl", inner: "rounded-2xl py-6 px-3 gap-4", num: "text-xl", orn: "w-16 h-16 text-2xl", nome: "text-xs tracking-[0.16em]" },
 } as const;
 

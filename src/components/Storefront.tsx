@@ -214,7 +214,7 @@ export default function Storefront() {
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span
-                    className="absolute left-2 bottom-2 sm:left-3 sm:bottom-3 inline-flex items-center h-10 sm:h-12 px-3 rounded-xl sm:rounded-2xl text-base sm:text-xl xl:text-2xl font-medium leading-none"
+                    className="absolute left-2 bottom-2 sm:left-3 sm:bottom-3 inline-flex items-center h-10 sm:h-12 px-3 rounded-lg sm:rounded-xl text-base sm:text-xl xl:text-2xl font-medium leading-none"
                     style={{ backgroundColor: c.seloFundo, color: c.seloTexto }}
                   >
                     {t.catLabels[c.id] || c.id}
@@ -282,7 +282,7 @@ export default function Storefront() {
                 return (
                   <article key={book.id} className="group flex flex-col rounded-2xl bg-card border border-line overflow-hidden hover:shadow-soft transition-shadow">
                     <Link href={`/produto/${book.id}`} className="cover-stage relative flex items-start justify-center aspect-[4/5] overflow-hidden px-4 pt-12 sm:pt-16">
-                      <span className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 inline-flex items-center h-6 px-3 rounded-full bg-amber text-ink text-xs font-bold">
+                      <span className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 inline-flex items-center h-6 px-3 rounded bg-amber text-ink text-xs font-bold">
                         {book.badge}
                       </span>
                       <BookCover book={book} sizeClass="w-[84%] aspect-[2/3] shrink-0" />
@@ -314,7 +314,7 @@ export default function Storefront() {
                             type="button"
                             disabled={loadingCheckout}
                             onClick={() => startStripeCheckout([book.id])}
-                            className="flex-1 h-11 rounded-full bg-ink text-white text-sm font-semibold hover:bg-ink-soft disabled:opacity-60 transition-colors"
+                            className="flex-1 h-11 rounded bg-ink text-white text-sm font-semibold hover:bg-ink-soft disabled:opacity-60 transition-colors"
                           >
                             {t.comprar}
                           </button>
@@ -323,7 +323,7 @@ export default function Storefront() {
                             onClick={() => toggleCart(book.id)}
                             aria-label={inCart ? t.removerSacolaAria : t.addSacolaAria}
                             aria-pressed={inCart}
-                            className={`shrink-0 w-11 h-11 rounded-full border inline-flex items-center justify-center transition-colors ${
+                            className={`shrink-0 w-11 h-11 rounded border inline-flex items-center justify-center transition-colors ${
                               inCart ? "bg-amber border-amber text-ink" : "border-line text-ink hover:border-ink"
                             }`}
                           >
@@ -339,7 +339,7 @@ export default function Storefront() {
               {showComboCard && (
                 <article className={`${filteredBooks.length % 2 === 1 ? "col-span-1" : "col-span-2"} ${filteredBooks.length % 4 === 0 ? "lg:hidden" : ""} lg:col-span-1 flex flex-col justify-between gap-6 rounded-2xl bg-ink p-4 sm:p-6 overflow-hidden`}>
                   <div className="flex flex-col gap-4">
-                    <span className="inline-flex items-center self-start min-h-6 py-1 px-3 rounded-2xl bg-amber text-ink text-xs font-bold leading-tight">
+                    <span className="inline-flex items-center self-start min-h-6 py-1 px-3 rounded bg-amber text-ink text-xs font-bold leading-tight">
                       {t.melhorCustoBeneficio}
                     </span>
                     <h3 className="font-display font-bold text-lg sm:text-2xl leading-snug text-white">{t.comboHeadline}</h3>
@@ -371,7 +371,7 @@ export default function Storefront() {
                       <span className="font-display font-bold text-xl sm:text-2xl text-white">{formatPrice(combo.precoCents, combo.currency)}</span>
                       <span className="text-sm text-white/50 line-through">{formatPrice(combo.precoAntigoCents, combo.currency)}</span>
                     </div>
-                    <Link href={`/produto/${combo.id}`} className="inline-flex items-center justify-center gap-2 h-11 rounded-full bg-amber text-ink text-sm font-bold hover:bg-amber-dark transition-colors">
+                    <Link href={`/produto/${combo.id}`} className="inline-flex items-center justify-center gap-2 h-11 rounded bg-amber text-ink text-sm font-bold hover:bg-amber-dark transition-colors">
                       {t.verCombo}
                       <ArrowIcon />
                     </Link>
