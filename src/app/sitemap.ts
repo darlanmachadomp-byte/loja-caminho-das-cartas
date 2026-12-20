@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { ALL_EBOOKS } from "@/data/catalog";
 import { ARCANOS_BASE, TODOS_ARCANOS, menoresUrl, urlDe } from "@/data/arcanos";
+import { ARTIGOS, ARTIGOS_BASE, urlArtigo } from "@/data/artigos";
 
 const BASE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.ocaminhodascartas.com.br"
@@ -63,6 +64,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...productUrls,
     ...arcanosUrls,
+    // Artigos (blog): por enquanto só em português
+    {
+      url: `${BASE_URL}${ARTIGOS_BASE}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    ...ARTIGOS.map((a) => ({
+      url: `${BASE_URL}${urlArtigo(a)}`,
+      lastModified: new Date(`${a.atualizado}T12:00:00Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      images: [`${BASE_URL}${a.imagem.srcJpg}`],
+    })),
     {
       url: `${BASE_URL}/privacidade`,
       lastModified: now,

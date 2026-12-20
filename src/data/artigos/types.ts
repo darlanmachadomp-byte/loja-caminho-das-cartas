@@ -1,0 +1,26 @@
+import type { ComponentType } from "react";
+
+// Um artigo do blog (seção /artigos). O texto fica no componente Corpo,
+// renderizado no servidor, para o Google ler tudo no HTML.
+export type Artigo = {
+  slug: string;
+  categoria: string;
+  // Título da aba e do Google (até ~60 caracteres)
+  seoTitulo: string;
+  // Título da página (H1)
+  titulo: string;
+  // Meta description (até ~155 caracteres)
+  descricao: string;
+  // Linha de apoio abaixo do H1
+  resumo: string;
+  imagem: { src: string; srcJpg: string; alt: string; largura: number; altura: number };
+  publicado: string; // AAAA-MM-DD
+  atualizado: string; // AAAA-MM-DD
+  minutosLeitura: number;
+  palavrasChave: string[];
+  sumario: { id: string; titulo: string }[];
+  faq: { q: string; a: string }[];
+  // E-book indicado no fim do artigo
+  produto: { id: string; eyebrow: string; titulo: string; texto: string; botao: string };
+  Corpo: ComponentType;
+};
