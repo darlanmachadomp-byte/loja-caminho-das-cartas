@@ -11,6 +11,7 @@ import {
   getDiscountPercent,
 } from "@/data/catalog";
 import { UI_TEXT, useLang } from "@/lib/i18n";
+import { CATEGORIAS, ordemCategoria } from "@/data/categorias";
 import { trackAddToCart, trackInitiateCheckout } from "@/lib/metaPixel";
 import BookCover from "@/components/BookCover";
 import CartDrawer from "@/components/CartDrawer";
@@ -100,8 +101,16 @@ export default function Storefront() {
   const categories = useMemo(() => {
     const map = new Map<string, number>();
     activeCatalog.forEach((b) => map.set(b.categoria, (map.get(b.categoria) || 0) + 1));
-    return Array.from(map.entries()).map(([cat, count]) => ({ cat, count }));
+    return Array.from(map.entries())
+      .map(([cat, count]) => ({ cat, count }))
+      .sort((a, b) => ordemCategoria(a.cat) - ordemCategoria(b.cat));
   }, [activeCatalog]);
+
+  // v48: cards de categoria com imagem (Figma). Só entram os temas com livro no idioma.
+  const categoryCards = CATEGORIAS.map((c) => ({
+    ...c,
+    count: categories.find((x) => x.cat === c.id)?.count || 0,
+  })).filter((c) => c.count > 0);
 
   // Topo: o mais vendido no centro e um livro de cada outro tema nas laterais
 
@@ -189,35 +198,32 @@ export default function Storefront() {
         <section id="temas" className="bg-parch/60 border-y border-line">
           <div className="max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24 flex flex-col gap-12">
             {sectionHead(t.temasEyebrow, t.temasTitulo, t.temasSub)}
-            <div className={`grid grid-cols-2 ${(categories.length + 1) % 5 === 0 ? "lg:grid-cols-5" : (categories.length + 1) % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"} gap-4`}>
-              {categories.map(({ cat, count }) => (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+              {categoryCards.map((c) => (
                 <button
-                  key={cat}
+                  key={c.id}
                   type="button"
-                  onClick={() => pickCategory(cat)}
-                  className="group text-left flex flex-col gap-6 sm:gap-8 rounded-2xl bg-card border border-line p-4 sm:p-6 hover:border-ink/30 hover:-translate-y-1 transition-all"
+                  onClick={() => pickCategory(c.id)}
+                  className="group relative h-[120px] sm:h-[140px] rounded-2xl sm:rounded-3xl overflow-hidden text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                 >
-                  <CategoryIcon cat={cat} className="w-8 h-8 text-violet" />
-                  <div className="flex flex-col gap-1">
-                    <span className="font-display font-bold text-lg text-ink leading-tight">
-                      {t.catLabels[cat] || cat}
-                    </span>
-                    <span className="text-sm text-muted">
-                      {count} {count === 1 ? t.guiaSingular : t.guiaPlural}
-                    </span>
-                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={c.imagem}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span
+                    className="absolute left-2 bottom-2 sm:left-3 sm:bottom-3 inline-flex items-center h-10 sm:h-12 px-3 rounded-xl sm:rounded-2xl text-base sm:text-xl xl:text-2xl font-medium leading-none"
+                    style={{ backgroundColor: c.seloFundo, color: c.seloTexto }}
+                  >
+                    {t.catLabels[c.id] || c.id}
+                  </span>
+                  <span className="sr-only">
+                    {c.count} {c.count === 1 ? t.guiaSingular : t.guiaPlural}
+                  </span>
                 </button>
               ))}
-              <a
-                href="#combo"
-                className={`${categories.length % 2 === 0 ? "col-span-2" : ""} lg:col-span-1 flex flex-col gap-6 sm:gap-8 rounded-2xl bg-ink p-4 sm:p-6 hover:-translate-y-1 transition-all`}
-              >
-                <CategoryIcon cat="Combo" className="w-[88px] h-8 text-amber" />
-                <div className="flex flex-col gap-1">
-                  <span className="font-display font-bold text-lg text-white leading-tight">{t.catLabels.Combo}</span>
-                  <span className="text-sm text-white/70">{t.comboTemaSub}</span>
-                </div>
-              </a>
             </div>
           </div>
         </section>

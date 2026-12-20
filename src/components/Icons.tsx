@@ -103,7 +103,7 @@ export function MoonIcon({ phase, className = "w-8 h-8" }: { phase: number; clas
   );
 }
 
-const CATEGORY_ORDER = ["Tarot", "Quiromancia", "Numerologia", "Cristais & Ferramentas", "Combo", "Astrologia", "Espiritualidade"];
+const CATEGORY_ORDER = ["Tarot", "Astrologia", "Quiromancia", "Numerologia", "Espiritualidade"];
 export function categoryPhase(cat: string): number {
   const i = CATEGORY_ORDER.indexOf(cat);
   if (i >= 0) return i;
@@ -199,8 +199,6 @@ export function CategoryIcon({ cat, className = "w-8 h-8" }: { cat: string; clas
         <NumberGlyph />
       ) : cat === "Quiromancia" ? (
         <HandGlyph />
-      ) : cat === "Cristais & Ferramentas" ? (
-        <CrystalGlyph />
       ) : cat === "Astrologia" ? (
         <AstroGlyph />
       ) : cat === "Espiritualidade" ? (

@@ -24,14 +24,8 @@ export interface EbookItem {
   lang: ProductLang;
   titulo: string;
   subtitulo: string;
-  categoria:
-    | "Tarot"
-    | "Quiromancia"
-    | "Numerologia"
-    | "Astrologia"
-    | "Cristais & Ferramentas"
-    | "Espiritualidade"
-    | "Combo";
+  /** v48: as cinco categorias da loja (Figma). O combo entra em Tarot. */
+  categoria: "Tarot" | "Astrologia" | "Quiromancia" | "Numerologia" | "Espiritualidade";
   badge: string;
   currency: ProductCurrency;
   precoCents: number; // Em centavos (BRL: 1990 = R$ 19,90 | USD: 700 = US$ 7.00)
@@ -501,7 +495,7 @@ export const CATALOGO_PT: EbookItem[] = [
     currency: "brl",
     titulo: "Cristais do Caminho",
     subtitulo: "O Guia das 22 Pedras da Mesa de Tarô",
-    categoria: "Cristais & Ferramentas",
+    categoria: "Tarot",
     badge: "Prático",
     precoCents: 1990,
     precoAntigoCents: 2700,
@@ -586,7 +580,7 @@ export const CATALOGO_PT: EbookItem[] = [
     currency: "brl",
     titulo: "Caderno de Tiragens",
     subtitulo: "Diário de Leituras de Tarot",
-    categoria: "Cristais & Ferramentas",
+    categoria: "Tarot",
     badge: "Imprimível",
     precoCents: 1990,
     precoAntigoCents: 2700,
@@ -1237,7 +1231,7 @@ export const CATALOGO_ES: EbookItem[] = [
     currency: "usd",
     titulo: "Cristales del Camino",
     subtitulo: "La Guía de las 22 Piedras de la Mesa de Tarot",
-    categoria: "Cristais & Ferramentas",
+    categoria: "Tarot",
     badge: "Práctico",
     precoCents: 700,
     precoAntigoCents: 1400,
@@ -1440,7 +1434,7 @@ export const CATALOGO_ES: EbookItem[] = [
     currency: "usd",
     titulo: "Cuaderno de Tiradas",
     subtitulo: "Diario de lecturas de tarot para imprimir",
-    categoria: "Cristais & Ferramentas",
+    categoria: "Tarot",
     badge: "Imprimible",
     precoCents: 700,
     precoAntigoCents: 1400,
@@ -1625,7 +1619,7 @@ export const COMBO_ESPECIAL: EbookItem = {
   currency: "brl",
   titulo: "Combo: 2 E-books + 1 Caderno de Anotações para Imprimir",
   subtitulo: "100 Tiragens + 78 Arcanos + Caderno de Tiragens",
-  categoria: "Combo",
+  categoria: "Tarot",
   badge: "Melhor Custo-Benefício",
   precoCents: 5490,
   precoAntigoCents: 7300,
@@ -1683,7 +1677,7 @@ export const COMBO_ESPECIAL_ES: EbookItem = {
   currency: "usd",
   titulo: "Combo Tarot Completo: 100 Tiradas + 78 Arcanos + Cristales del Camino",
   subtitulo: "3 guías ilustradas en español con acceso inmediato",
-  categoria: "Combo",
+  categoria: "Tarot",
   badge: "Mejor Relación Calidad-Precio",
   precoCents: 1700,
   precoAntigoCents: 2100,
