@@ -181,6 +181,7 @@ export default function MesaDeTaro({ cartas }: { cartas: CartaMesa[] }) {
   }
 
   function novaLeitura() {
+    window.scrollTo({ top: 0 });
     setLeitura(null);
     setSelecionada(null);
     setStatus("");
@@ -579,7 +580,7 @@ function ConfigurarLeitura(props: {
             role="radio"
             aria-checked={modo === m.id}
             onClick={() => setModo(m.id)}
-            className={`text-left p-4 rounded-lg border-2 ${modo === m.id ? "border-ink bg-paper" : "border-line bg-white hover:border-muted"}`}
+            className={`flex flex-col justify-start text-left p-4 rounded-lg border-2 ${modo === m.id ? "border-ink bg-paper" : "border-line bg-white hover:border-muted"}`}
           >
             <span className="block text-sm font-bold">{m.titulo}</span>
             <span className="block mt-1 text-xs text-muted leading-relaxed">{m.texto}</span>
@@ -856,8 +857,8 @@ function Mesa({
     return (
       <div className="overflow-x-auto">
         <div
-          className="grid gap-4 mx-auto w-max"
-          style={{ gridTemplateColumns: `repeat(3, ${W}px) 16px ${W}px`, gridTemplateRows: `repeat(4, auto)` }}
+          className="grid gap-y-4 gap-x-10 mx-auto w-max"
+          style={{ gridTemplateColumns: `repeat(3, ${W}px) 0px ${W}px`, gridTemplateRows: `repeat(4, auto)` }}
         >
           {Object.entries(lugar).map(([i, [l, c]]) => (
             <div key={i} style={{ gridRow: l, gridColumn: c }} className="relative grid place-items-center">
@@ -874,7 +875,7 @@ function Mesa({
     );
   }
 
-  const largura = total <= 1 ? 200 : total <= 3 ? 152 : total <= 5 ? 120 : 96;
+  const largura = total <= 1 ? 200 : total <= 3 ? 168 : total <= 5 ? 120 : 96;
   return (
     <div className="flex flex-wrap justify-center gap-x-6 gap-y-8">
       {leitura.cartas.map((n, i) => (
@@ -914,7 +915,7 @@ function PainelCarta({ carta, posicao, indice }: { carta: CartaMesa; posicao: Po
         <img
           src={carta.imagem}
           alt={`Carta ${carta.nome} do Tarô Rider-Waite`}
-          className="mt-4 w-full max-w-[200px] mx-auto lg:mx-0 rounded-lg shadow-soft"
+          className="mt-4 w-full max-w-[160px] rounded-lg shadow-soft"
         />
       )}
       <h2 className="mt-6 text-2xl font-bold">{carta.nome}</h2>
