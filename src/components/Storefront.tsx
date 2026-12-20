@@ -281,11 +281,11 @@ export default function Storefront() {
                 const inCart = cartIds.includes(book.id);
                 return (
                   <article key={book.id} className="group flex flex-col rounded-2xl bg-card border border-line overflow-hidden hover:shadow-soft transition-shadow">
-                    <Link href={`/produto/${book.id}`} className="cover-stage relative flex items-center justify-center aspect-[4/5] px-6 py-8">
-                      <span className="absolute top-3 left-3 inline-flex items-center h-6 px-3 rounded-full bg-amber text-ink text-xs font-bold">
+                    <Link href={`/produto/${book.id}`} className="cover-stage relative flex items-start justify-center aspect-[4/5] overflow-hidden px-4 pt-12 sm:pt-16">
+                      <span className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 inline-flex items-center h-6 px-3 rounded-full bg-amber text-ink text-xs font-bold">
                         {book.badge}
                       </span>
-                      <BookCover book={book} sizeClass="w-[64%] aspect-[2/3]" />
+                      <BookCover book={book} sizeClass="w-[84%] aspect-[2/3] shrink-0" />
                     </Link>
                     <div className="flex flex-col gap-4 p-4 sm:p-6 flex-1">
                       <div className="flex flex-col gap-2">

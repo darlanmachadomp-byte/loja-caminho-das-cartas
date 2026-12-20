@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   EbookItem,
+  PreviewPage,
   findProductById,
   formatPrice,
   getDiscountPercent,
 } from "@/data/catalog";
 import { Lang, setSiteLang, UI_TEXT, useLang } from "@/lib/i18n";
 import { trackAddToCart, trackInitiateCheckout, trackViewContent } from "@/lib/metaPixel";
+import { AMOSTRAS, paginasDaAmostra } from "@/data/amostras";
 import BookCover from "@/components/BookCover";
 import CartDrawer from "@/components/CartDrawer";
 import SiteHeader from "@/components/SiteHeader";
@@ -75,6 +77,29 @@ export default function ProductPageClient({
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
+  // v51: amostra de 10% (páginas reais do PDF). Sem amostra, usa as prévias com imagem.
+  const amostra = AMOSTRAS[book.id];
+  const comImagem = book.previewPages.filter((pg) => pg.image);
+  const paginas: PreviewPage[] = amostra
+    ? paginasDaAmostra(book.id).map((src, i) => ({
+        title: t.paginaN(i + 1),
+        subtitle: "",
+        image: src,
+      }))
+    : comImagem.length > 0
+      ? comImagem
+      : book.previewPages;
+
+  const amostraRef = useRef<HTMLDivElement>(null);
+  function rolarAmostra(dir: number) {
+    const el = amostraRef.current;
+    if (!el) return;
+    const item = el.firstElementChild as HTMLElement | null;
+    const passo = item ? item.offsetWidth + 16 : el.clientWidth;
+    el.scrollBy({ left: dir * passo, behavior: "smooth" });
+  }
+
+
   useEffect(() => {
     try {
       const saved = localStorage.getItem("cdc_stripe_cart");
@@ -94,20 +119,20 @@ export default function ProductPageClient({
       if (e.key === "Escape") setLightboxIdx(null);
       if (e.key === "ArrowRight") {
         setLightboxIdx((i) =>
-          i === null ? null : (i + 1) % book.previewPages.length
+          i === null ? null : (i + 1) % paginas.length
         );
       }
       if (e.key === "ArrowLeft") {
         setLightboxIdx((i) =>
           i === null
             ? null
-            : (i - 1 + book.previewPages.length) % book.previewPages.length
+            : (i - 1 + paginas.length) % paginas.length
         );
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [lightboxIdx, book.previewPages.length]);
+  }, [lightboxIdx, paginas.length]);
 
   function notify(msg: string) {
     setToast(msg);
@@ -156,7 +181,7 @@ export default function ProductPageClient({
       : "5.0";
 
   const activeLightboxPage =
-    lightboxIdx !== null ? book.previewPages[lightboxIdx] : null;
+    lightboxIdx !== null ? paginas[lightboxIdx] : null;
 
   return (
     <div className="min-h-screen flex flex-col bg-paper pb-24 md:pb-0">
@@ -196,12 +221,12 @@ export default function ProductPageClient({
                   </span>
                   <BookCover book={book} sizeClass="w-48 sm:w-60 md:w-64 aspect-[1/1.414]" eager />
                 </div>
-                {book.previewPages.length > 0 && (
+                {paginas.length > 0 && (
                   <a
                     href="#paginas"
                     className="inline-flex items-center gap-2 h-10 px-6 rounded-full border border-ink/15 text-sm font-semibold text-ink hover:border-ink transition-colors"
                   >
-                    {clean(t.espiarPaginasBtn(book.previewPages.length))}
+                    {clean(t.espiarPaginasBtn(paginas.length))}
                   </a>
                 )}
               </div>
@@ -299,37 +324,63 @@ export default function ProductPageClient({
         </section>
 
         {/* ================= PÁGINAS ================= */}
-        {book.previewPages.length > 0 && (
+        {paginas.length > 0 && (
           <section id="paginas" className="bg-parch/60 border-b border-line">
             <div className="max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24 flex flex-col gap-12">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="flex flex-col gap-4">
                   <span className="text-xs font-bold tracking-[0.16em] uppercase text-violet">{t.amostraConteudo}</span>
-                  <h2 className="font-display font-bold text-3xl sm:text-4xl leading-tight text-ink">{t.espiePorDentro}</h2>
+                  <h2 className="font-display font-bold text-3xl sm:text-4xl leading-tight text-ink">
+                    {amostra ? t.amostraTitulo : t.espiePorDentro}
+                  </h2>
+                  {amostra && (
+                    <p className="text-base text-muted">{t.amostraSub(amostra.paginas, amostra.total)}</p>
+                  )}
                 </div>
-                <p className="text-sm text-muted">{t.cliqueAmpliar}</p>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => rolarAmostra(-1)}
+                    aria-label={t.anterior}
+                    className="w-11 h-11 rounded-full bg-card border border-line text-ink inline-flex items-center justify-center hover:border-ink transition-colors"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => rolarAmostra(1)}
+                    aria-label={t.proxima}
+                    className="w-11 h-11 rounded-full bg-card border border-line text-ink inline-flex items-center justify-center hover:border-ink transition-colors"
+                  >
+                    ›
+                  </button>
+                </div>
               </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-                {book.previewPages.map((page, idx) => (
+              <div
+                ref={amostraRef}
+                className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 scroll-px-4 sm:scroll-px-0"
+              >
+                {paginas.map((page, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setLightboxIdx(idx)}
-                    className="group text-left flex flex-col gap-4 rounded-2xl bg-card border border-line hover:border-ink/30 p-3 sm:p-4 transition-colors"
+                    className="group snap-start shrink-0 basis-full sm:basis-[calc((100%-24px)/2)] lg:basis-[calc((100%-72px)/4)] text-left flex flex-col gap-3 rounded-2xl bg-card border border-line hover:border-ink/30 p-2 sm:p-3 transition-colors"
                   >
                     <div className="w-full aspect-[1/1.414] rounded-xl overflow-hidden bg-paper border border-line relative">
                       {page.image ? (
                         <img
                           src={page.image}
                           alt={`${book.titulo} — ${page.title}`}
+                          loading={idx < 2 ? "eager" : "lazy"}
                           className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
                         />
                       ) : (
                         <div className="w-full h-full p-4 flex flex-col gap-4">
-                          <h3 className="font-display font-bold text-sm sm:text-base text-ink leading-snug">{page.title}</h3>
+                          <h3 className="font-display font-bold text-base text-ink leading-snug">{page.title}</h3>
                           {page.sampleLines && (
-                            <ul className="flex flex-col gap-2 text-xs text-ink/80">
+                            <ul className="flex flex-col gap-2 text-sm text-ink/80">
                               {page.sampleLines.map((line, i) => (
                                 <li key={i} className="leading-snug">• {line}</li>
                               ))}
@@ -338,13 +389,14 @@ export default function ProductPageClient({
                         </div>
                       )}
                     </div>
-                    <div className="flex flex-col gap-1 px-1">
+                    <div className="flex items-baseline justify-between gap-2 px-2 pb-1">
                       <span className="font-display font-bold text-sm sm:text-base text-ink leading-snug">{page.title}</span>
-                      <span className="text-xs sm:text-sm text-muted line-clamp-2">{page.subtitle}</span>
+                      <span className="shrink-0 text-xs text-muted">{idx + 1} / {paginas.length}</span>
                     </div>
                   </button>
                 ))}
               </div>
+              <p className="text-sm text-muted">{t.cliqueAmpliar}</p>
             </div>
           </section>
         )}
@@ -461,11 +513,11 @@ export default function ProductPageClient({
                   const relInCart = cartIds.includes(rel.id);
                   return (
                     <article key={rel.id} className="group flex flex-col rounded-2xl bg-card border border-line overflow-hidden hover:shadow-soft transition-shadow">
-                      <Link href={`/produto/${rel.id}`} className="cover-stage relative flex items-center justify-center aspect-[4/5] px-6 py-8">
-                        <span className="absolute top-3 left-3 inline-flex items-center h-6 px-3 rounded-full bg-amber text-ink text-xs font-bold">
+                      <Link href={`/produto/${rel.id}`} className="cover-stage relative flex items-start justify-center aspect-[4/5] overflow-hidden px-4 pt-12 sm:pt-16">
+                        <span className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 inline-flex items-center h-6 px-3 rounded-full bg-amber text-ink text-xs font-bold">
                           {rel.badge}
                         </span>
-                        <BookCover book={rel} sizeClass="w-[64%] aspect-[2/3]" />
+                        <BookCover book={rel} sizeClass="w-[84%] aspect-[2/3] shrink-0" />
                       </Link>
                       <div className="flex flex-col gap-4 p-4 sm:p-6 flex-1">
                         <div className="flex flex-col gap-2">
@@ -598,7 +650,7 @@ export default function ProductPageClient({
             <div className="flex items-center justify-between gap-2">
               <button
                 type="button"
-                onClick={() => setLightboxIdx((lightboxIdx - 1 + book.previewPages.length) % book.previewPages.length)}
+                onClick={() => setLightboxIdx((lightboxIdx - 1 + paginas.length) % paginas.length)}
                 className="h-11 px-4 rounded-full bg-card border border-line text-sm font-semibold text-ink"
               >
                 {t.anterior}
@@ -613,7 +665,7 @@ export default function ProductPageClient({
               </button>
               <button
                 type="button"
-                onClick={() => setLightboxIdx((lightboxIdx + 1) % book.previewPages.length)}
+                onClick={() => setLightboxIdx((lightboxIdx + 1) % paginas.length)}
                 className="h-11 px-4 rounded-full bg-card border border-line text-sm font-semibold text-ink"
               >
                 {t.proxima}
