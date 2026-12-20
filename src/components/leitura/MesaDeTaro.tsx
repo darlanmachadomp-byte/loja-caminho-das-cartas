@@ -415,6 +415,13 @@ export default function MesaDeTaro({ cartas }: { cartas: CartaMesa[] }) {
                 </div>
               </div>
 
+              {/* No celular, o significado da carta aparece logo abaixo da mesa */}
+              {cartaSel && posSel && (
+                <div className="lg:hidden bg-card border border-line rounded-[32px] p-6">
+                  <PainelCarta carta={cartaSel} posicao={posSel} indice={selecionada ?? 0} />
+                </div>
+              )}
+
               {/* Resumo e anotações */}
               <div className="bg-card border border-line rounded-[32px] p-6 lg:p-8">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-muted">Cartas desta leitura</h2>
@@ -479,7 +486,7 @@ export default function MesaDeTaro({ cartas }: { cartas: CartaMesa[] }) {
         </section>
 
         {/* Painel da direita: a carta escolhida */}
-        <aside className="order-2 lg:order-3 bg-card border border-line rounded-[32px] p-6 lg:sticky lg:top-8">
+        <aside className={`order-2 lg:order-3 bg-card border border-line rounded-[32px] p-6 lg:sticky lg:top-8 ${leitura ? "hidden lg:block" : ""}`}>
           {cartaSel && posSel ? (
             <PainelCarta carta={cartaSel} posicao={posSel} indice={selecionada ?? 0} />
           ) : leitura ? (
@@ -834,6 +841,15 @@ function Mesa({
   onSelecionar: (i: number) => void;
 }) {
   const total = leitura.cartas.length;
+  // No celular as cartas ficam menores para a tiragem caber na tela sem rolar para o lado
+  const [estreito, setEstreito] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const atualizar = () => setEstreito(mq.matches);
+    atualizar();
+    mq.addEventListener("change", atualizar);
+    return () => mq.removeEventListener("change", atualizar);
+  }, []);
 
   if (leitura.desenho === "cruz-celta" && total === 10) {
     // Desenho tradicional (A. E. Waite): a cruz à esquerda e a coluna de 4 cartas à direita.
@@ -842,7 +858,7 @@ function Mesa({
       0: [2, 2], 2: [3, 2], 3: [2, 1], 4: [1, 2], 5: [2, 3],
       6: [4, 5], 7: [3, 5], 8: [2, 5], 9: [1, 5],
     };
-    const W = 88;
+    const W = estreito ? 52 : 88;
     const carta = (i: number, deitada = false) => (
       <CartaNaMesa
         carta={porNumero.get(leitura.cartas[i])}
@@ -857,7 +873,7 @@ function Mesa({
     return (
       <div className="overflow-x-auto">
         <div
-          className="grid gap-y-4 gap-x-10 mx-auto w-max"
+          className="grid gap-y-4 gap-x-6 sm:gap-x-10 mx-auto w-max"
           style={{ gridTemplateColumns: `repeat(3, ${W}px) 0px ${W}px`, gridTemplateRows: `repeat(4, auto)` }}
         >
           {Object.entries(lugar).map(([i, [l, c]]) => (
@@ -875,9 +891,11 @@ function Mesa({
     );
   }
 
-  const largura = total <= 1 ? 200 : total <= 3 ? 168 : total <= 5 ? 120 : 96;
+  const largura = estreito
+    ? (total <= 1 ? 160 : total <= 3 ? 88 : 72)
+    : (total <= 1 ? 200 : total <= 3 ? 168 : total <= 5 ? 120 : 96);
   return (
-    <div className="flex flex-wrap justify-center gap-x-6 gap-y-8">
+    <div className="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-8">
       {leitura.cartas.map((n, i) => (
         <CartaNaMesa
           key={i}
