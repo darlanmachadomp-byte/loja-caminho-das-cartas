@@ -817,7 +817,7 @@ function CartaNaMesa({
         ) : (
           <span className="grid place-items-center h-full p-2 text-xs text-white text-center">{carta.nome}</span>
         )}
-        <span className="absolute top-1 left-1 w-6 h-6 rounded-full bg-ink/80 text-white text-xs font-bold grid place-items-center">{numero}</span>
+        <span className={`absolute top-1 left-1 rounded-full bg-ink/80 text-white font-bold grid place-items-center ${largura < 72 ? "w-4 h-4 text-[10px]" : "w-6 h-6 text-xs"}`}>{numero}</span>
       </span>
       {legenda && (
         <span className="block mt-2">
