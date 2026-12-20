@@ -476,6 +476,7 @@ export default function ProductPageClient({
                           <Link href={`/produto/${rel.id}`} className="font-display font-bold text-base sm:text-lg leading-snug text-ink hover:text-violet transition-colors">
                             {rel.titulo}
                           </Link>
+                          <p className="text-xs sm:text-sm leading-relaxed text-muted line-clamp-2">{rel.subtitulo}</p>
                         </div>
                         <div className="mt-auto flex flex-col gap-4">
                           <div className="flex items-baseline flex-wrap gap-x-2">

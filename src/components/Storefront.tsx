@@ -296,7 +296,7 @@ export default function Storefront() {
                         <Link href={`/produto/${book.id}`} className="font-display font-bold text-base sm:text-lg leading-snug text-ink hover:text-violet transition-colors">
                           {book.titulo}
                         </Link>
-                        <p className="hidden sm:block text-sm leading-relaxed text-muted">{book.subtitulo}</p>
+                        <p className="text-xs sm:text-sm leading-relaxed text-muted line-clamp-2">{book.subtitulo}</p>
                       </div>
                       <div className="mt-auto flex flex-col gap-4">
                         <div className="flex items-baseline flex-wrap gap-x-2">
