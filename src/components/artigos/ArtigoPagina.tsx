@@ -94,7 +94,7 @@ export default function ArtigoPagina({ artigo }: { artigo: Artigo }) {
               <span className="text-xs font-bold tracking-[0.16em] uppercase text-gold">
                 {artigo.categoria} · {artigo.minutosLeitura} min de leitura
               </span>
-              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-ink">
+              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-ink text-balance">
                 {artigo.titulo}
               </h1>
               <p className="text-lg sm:text-xl leading-relaxed text-muted max-w-3xl">{artigo.resumo}</p>
@@ -160,8 +160,8 @@ export default function ArtigoPagina({ artigo }: { artigo: Artigo }) {
               <div className="lg:hidden">{ponte}</div>
 
               <p className="text-sm leading-relaxed text-muted border-t border-line pt-8">
-                A numerologia é uma ferramenta de reflexão e autoconhecimento. Ela não substitui orientação médica,
-                psicológica, jurídica ou financeira.
+                {artigo.aviso ||
+                  "A numerologia é uma ferramenta de reflexão e autoconhecimento. Ela não substitui orientação médica, psicológica, jurídica ou financeira."}
               </p>
             </article>
 

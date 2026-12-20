@@ -224,6 +224,8 @@ export const arcanoRegente2027: Artigo = {
   publicado: "2026-12-20",
   atualizado: "2026-12-20",
   minutosLeitura: 6,
+  aviso:
+    "O tarô é uma ferramenta de reflexão e autoconhecimento. As leituras não substituem orientação médica, psicológica, jurídica ou financeira.",
   palavrasChave: ["arcano regente 2027", "carta do tarot de 2027", "arcano de 2027", "tarot 2027", "carta pessoal 2027"],
   sumario: [
     { id: "qual-e", titulo: "Qual é o arcano de 2027" },

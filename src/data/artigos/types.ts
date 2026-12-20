@@ -17,6 +17,8 @@ export type Artigo = {
   publicado: string; // AAAA-MM-DD
   atualizado: string; // AAAA-MM-DD
   minutosLeitura: number;
+  // Aviso no fim do artigo (texto padrão da numerologia se ficar vazio)
+  aviso?: string;
   palavrasChave: string[];
   sumario: { id: string; titulo: string }[];
   faq: { q: string; a: string }[];
