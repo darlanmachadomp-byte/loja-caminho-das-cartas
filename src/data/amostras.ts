@@ -12,6 +12,8 @@ export const AMOSTRAS: Record<string, { paginas: number; total: number }> = {
   "o-caminho-fora-do-corpo": { paginas: 5, total: 47 },
   "a-chave-pictorica-do-tarot": { paginas: 16, total: 154 },
   "o-tarot-dos-boemios": { paginas: 31, total: 309 },
+  "os-misterios-da-mao": { paginas: 18, total: 182 },
+  "a-linguagem-da-mao": { paginas: 14, total: 143 },
   "100-tiradas-tarot-es": { paginas: 23, total: 223 },
   "descifrando-78-arcanos-es": { paginas: 18, total: 173 },
   "el-camino-de-las-manos-es": { paginas: 4, total: 34 },
