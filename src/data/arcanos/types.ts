@@ -66,3 +66,16 @@ export interface ArcanoTexto {
     texto: string;
   };
 }
+
+/** Uma combinação da carta com outra (v-SEO dez/2026). "com" é o número (n) da outra carta, de 0 a 77. */
+export interface Combinacao {
+  com: number;
+  /** O que as duas cartas dizem juntas, 30 a 45 palavras */
+  texto: string;
+}
+
+/** As combinações de uma carta nos dois idiomas, com as mesmas cartas parceiras e na mesma ordem */
+export interface CombinacoesCarta {
+  pt: Combinacao[];
+  es: Combinacao[];
+}

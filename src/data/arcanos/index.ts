@@ -29,12 +29,16 @@ import { TEXTOS_PT_OUROS_A, REFLEXOES_PT_OUROS_A } from "./menores/pt-ouros-a";
 import { TEXTOS_ES_OUROS_A, REFLEXOES_ES_OUROS_A } from "./menores/es-ouros-a";
 import { TEXTOS_PT_OUROS_B, REFLEXOES_PT_OUROS_B } from "./menores/pt-ouros-b";
 import { TEXTOS_ES_OUROS_B, REFLEXOES_ES_OUROS_B } from "./menores/es-ouros-b";
+import { COMBINACOES_MAIORES, ARCANO_PESSOAL } from "./extras/maiores";
+import { COMBINACOES_PAUS_COPAS } from "./extras/paus-copas";
+import { COMBINACOES_ESPADAS_OUROS } from "./extras/espadas-ouros";
+import type { Combinacao } from "./types";
 
 export { ARCANOS_META, MENORES_META };
 
 /** As 78 cartas, na ordem do Tarot: 22 Arcanos Maiores e depois os 56 Menores */
 export const TODOS_ARCANOS: ArcanoMeta[] = [...ARCANOS_META, ...MENORES_META];
-export type { ArcanoLang, ArcanoMeta, ArcanoReflexao, ArcanoTexto, SimNao };
+export type { ArcanoLang, ArcanoMeta, ArcanoReflexao, ArcanoTexto, SimNao, Combinacao };
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.ocaminhodascartas.com.br"
@@ -81,6 +85,28 @@ export function getReflexao(lang: ArcanoLang, n: number): ArcanoReflexao {
   return REFLEXOES[lang][n];
 }
 
+const COMBINACOES = { ...COMBINACOES_MAIORES, ...COMBINACOES_PAUS_COPAS, ...COMBINACOES_ESPADAS_OUROS };
+
+/** Combinações da carta com outras (dez/2026): 5 nos Arcanos Maiores, 3 nos Menores */
+export function getCombinacoes(lang: ArcanoLang, n: number): Combinacao[] {
+  return COMBINACOES[n]?.[lang] ?? [];
+}
+
+/** A carta como arcano pessoal ou de nascimento (só Arcanos Maiores) */
+export function getArcanoPessoal(lang: ArcanoLang, n: number): string | undefined {
+  return ARCANO_PESSOAL[n]?.[lang];
+}
+
+/** Outros nomes da carta, como as pessoas buscam (Pajem = Page ou Valete; Sota = Paje) */
+export function aliasesDe(m: ArcanoMeta, lang: ArcanoLang): string[] {
+  if (m.tipo !== "menor" || m.posicao !== 11) return [];
+  if (lang === "es") return [m.nomeEs.replace(/^Sota/, "Paje")];
+  return [m.nomePt.replace(/^Pajem/, "Page"), m.nomePt.replace(/^Pajem/, "Valete")];
+}
+
+/** Data da última revisão das páginas das cartas (dados estruturados) */
+export const ARCANOS_REVISADO = "2026-12-21";
+
 export function findArcano(lang: ArcanoLang, slug: string): ArcanoMeta | undefined {
   return TODOS_ARCANOS.find((m) => slugDe(m, lang) === slug);
 }
@@ -100,7 +126,7 @@ export const ARCANOS_UI = {
     arcanosMaiores: "Arcanos Maiores",
     arcano: (romano: string) => `Arcano Maior ${romano}`,
     h1Carta: (nome: string) => `${nome} no Tarot`,
-    tituloSeo: (nome: string) => `${nome}: significado do Arcano Maior no Tarot, amor, trabalho e invertida`,
+    tituloSeo: (nome: string, romano: string) => `${nome} (${romano}) no Tarot: significado, amor, sim ou não e invertida`,
     nestaPagina: "Nesta página",
     ancoras: {
       mensagem: "Mensagem",
@@ -110,8 +136,21 @@ export const ARCANOS_UI = {
       trabalho: "Trabalho",
       conselho: "Conselho",
       simOuNao: "Sim ou não",
+      arcanoPessoal: "Arcano pessoal",
+      combinacoes: "Combinações",
       reflexao: "Para refletir",
     },
+    tambemChamada: (nomes: string[]) => `Também chamada de ${nomes.join(" ou ")}.`,
+    hArcanoPessoal: (nome: string) => `${nome} como arcano pessoal ou de nascimento`,
+    comoCalcular:
+      "Para descobrir o seu arcano pessoal, some todos os algarismos da sua data de nascimento. Se o total passar de 22, some os algarismos dele de novo. Exemplo: 14/03/1990 dá 1 + 4 + 0 + 3 + 1 + 9 + 9 + 0 = 27, e 2 + 7 = 9, O Eremita. Um total de 22 corresponde a O Louco. No Tarot Rider-Waite, o 8 é A Força e o 11 é A Justiça.",
+    comoCalcularRotulo: "Como calcular",
+    hCombinacoes: (nome: string) => `Cartas que combinam com ${nome}`,
+    combinacoesIntro: (nome: string) =>
+      `Numa leitura, nenhuma carta fala sozinha. Estas são as cartas que mais aparecem ao lado de ${nome} e o que elas dizem juntas.`,
+    par: (a: string, b: string) => `${a} e ${b}`,
+    verCarta: (nome: string) => `Ver o significado de ${nome}`,
+    faqAmor: (nome: string) => `O que ${nome} significa no amor?`,
     resumoRapido: "Resumo rápido",
     palavrasChave: "Palavras-chave",
     invertidaRotulo: "Invertida",
@@ -176,7 +215,8 @@ export const ARCANOS_UI = {
       secao: "Significado dos Arcanos Menores",
       nav: "Arcanos Menores",
       arcano: (naipe: string) => `Arcano Menor · Naipe de ${naipe}`,
-      tituloSeo: (nome: string) => `${nome}: significado do Arcano Menor no Tarot, amor, trabalho e invertida`,
+      tituloSeo: (nome: string, alias: string[] = []) =>
+        `${nome}${alias.length ? ` (${alias.map((a) => a.split(" ")[0]).join(", ")})` : ""} no Tarot: significado, amor, sim ou não e invertida`,
       elementoRotulo: "Elemento",
       faqQ3: (nome: string) => `Qual é o naipe e o elemento de ${nome}?`,
       faqA3: (nome: string, naipe: string, elemento: string) =>
@@ -220,7 +260,7 @@ export const ARCANOS_UI = {
     arcanosMaiores: "Arcanos Mayores",
     arcano: (romano: string) => `Arcano Mayor ${romano}`,
     h1Carta: (nome: string) => `${nome} en el Tarot`,
-    tituloSeo: (nome: string) => `${nome}: significado del Arcano Mayor en el Tarot, amor, trabajo e invertida`,
+    tituloSeo: (nome: string, romano: string) => `${nome} (${romano}) en el Tarot: significado, amor, sí o no e invertida`,
     nestaPagina: "En esta página",
     ancoras: {
       mensagem: "Mensaje",
@@ -230,8 +270,21 @@ export const ARCANOS_UI = {
       trabalho: "Trabajo",
       conselho: "Consejo",
       simOuNao: "Sí o no",
+      arcanoPessoal: "Arcano personal",
+      combinacoes: "Combinaciones",
       reflexao: "Para reflexionar",
     },
+    tambemChamada: (nomes: string[]) => `También llamada ${nomes.join(" o ")}.`,
+    hArcanoPessoal: (nome: string) => `${nome} como arcano personal o de nacimiento`,
+    comoCalcular:
+      "Para descubrir tu arcano personal, suma todos los dígitos de tu fecha de nacimiento. Si el total pasa de 22, vuelve a sumar sus dígitos. Ejemplo: 14/03/1990 da 1 + 4 + 0 + 3 + 1 + 9 + 9 + 0 = 27, y 2 + 7 = 9, El Ermitaño. Un total de 22 corresponde a El Loco. En el Tarot Rider-Waite, el 8 es La Fuerza y el 11 es La Justicia.",
+    comoCalcularRotulo: "Cómo calcularlo",
+    hCombinacoes: (nome: string) => `Cartas que combinan con ${nome}`,
+    combinacoesIntro: (nome: string) =>
+      `En una lectura, ninguna carta habla sola. Estas son las cartas que más aparecen junto a ${nome} y lo que dicen juntas.`,
+    par: (a: string, b: string) => `${a} y ${b}`,
+    verCarta: (nome: string) => `Ver el significado de ${nome}`,
+    faqAmor: (nome: string) => `¿Qué significa ${nome} en el amor?`,
     resumoRapido: "Resumen rápido",
     palavrasChave: "Palabras clave",
     invertidaRotulo: "Invertida",
@@ -295,7 +348,8 @@ export const ARCANOS_UI = {
       secao: "Significado de los Arcanos Menores",
       nav: "Arcanos Menores",
       arcano: (naipe: string) => `Arcano Menor · Palo de ${naipe}`,
-      tituloSeo: (nome: string) => `${nome}: significado del Arcano Menor en el Tarot, amor, trabajo e invertida`,
+      tituloSeo: (nome: string, alias: string[] = []) =>
+        `${nome}${alias.length ? ` (${alias.map((a) => a.split(" ")[0]).join(", ")})` : ""} en el Tarot: significado, amor, sí o no e invertida`,
       elementoRotulo: "Elemento",
       faqQ3: (nome: string) => `¿Cuál es el palo y el elemento de ${nome}?`,
       faqA3: (nome: string, naipe: string, elemento: string) =>

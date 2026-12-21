@@ -9,6 +9,11 @@ import {
   ARCANOS_BASE,
   ARCANOS_META,
   ARCANOS_PUBLICADO,
+  ARCANOS_REVISADO,
+  TODOS_ARCANOS,
+  aliasesDe,
+  getArcanoPessoal,
+  getCombinacoes,
   MENORES_META,
   MENORES_PUBLICADO,
   cartasDoNaipe,
@@ -38,6 +43,12 @@ export default function ArcanoPagina({ lang, meta }: { lang: ArcanoLang; meta: A
   const diario = findProductById(produtos.diario);
   const imagem = imagemArcano(meta);
   const altImagem = ui.altCarta(nome);
+  const aliases = aliasesDe(meta, lang);
+  const pessoal = getArcanoPessoal(lang, meta.n);
+  const combinacoes = getCombinacoes(lang, meta.n).flatMap((c) => {
+    const carta = TODOS_ARCANOS.find((m) => m.n === c.com);
+    return carta ? [{ com: c.com, texto: c.texto, carta }] : [];
+  });
   const ehAmor = Boolean(lang === "pt" ? meta.produtoPt : meta.produtoEs);
 
   // Arcano Menor: textos de interface próprios, navegação entre os 56 e lista do mesmo naipe.
@@ -56,6 +67,7 @@ export default function ArcanoPagina({ lang, meta }: { lang: ArcanoLang; meta: A
   const faq = [
     { q: ui.faqQ1(nome), a: tx.resumo },
     { q: ui.faqQ2(nome), a: `${ui.simNao[tx.simOuNao.resposta]}. ${tx.simOuNao.texto}` },
+    { q: ui.faqAmor(nome), a: tx.amor },
     menor
       ? { q: um.faqQ3(nome), a: um.faqA3(nome, naipeNome, astro) }
       : { q: ui.faqQ3(nome), a: ui.faqA3(nome, meta.romano, astro) },
@@ -73,7 +85,8 @@ export default function ArcanoPagina({ lang, meta }: { lang: ArcanoLang; meta: A
         ...(imagem ? { image: `${SITE_URL}${imagem}` } : {}),
         url,
         datePublished: menor ? MENORES_PUBLICADO : ARCANOS_PUBLICADO,
-        dateModified: menor ? MENORES_PUBLICADO : ARCANOS_PUBLICADO,
+        dateModified: ARCANOS_REVISADO,
+        about: { "@type": "Thing", name: nome, ...(aliases.length ? { alternateName: aliases } : {}) },
         author: { "@type": "Organization", name: "O Caminho das Cartas", url: SITE_URL },
         publisher: {
           "@type": "Organization",
@@ -112,7 +125,9 @@ export default function ArcanoPagina({ lang, meta }: { lang: ArcanoLang; meta: A
     ["amor", ui.ancoras.amor],
     ["trabalho", ui.ancoras.trabalho],
     ["conselho", ui.ancoras.conselho],
+    ...(pessoal ? ([["arcano-pessoal", ui.ancoras.arcanoPessoal]] as [string, string][]) : []),
     ["sim-ou-nao", ui.ancoras.simOuNao],
+    ...(combinacoes.length ? ([["combinacoes", ui.ancoras.combinacoes]] as [string, string][]) : []),
     ["reflexao", ui.ancoras.reflexao],
   ];
 
@@ -142,6 +157,7 @@ export default function ArcanoPagina({ lang, meta }: { lang: ArcanoLang; meta: A
                     {ui.h1Carta(nome)}
                   </h1>
                   <p className="text-lg sm:text-xl leading-relaxed text-muted max-w-2xl">{tx.resumo}</p>
+                  {aliases.length > 0 && <p className="text-base text-muted">{ui.tambemChamada(aliases)}</p>}
                 </div>
 
                 {imagem && (
@@ -243,6 +259,17 @@ export default function ArcanoPagina({ lang, meta }: { lang: ArcanoLang; meta: A
                 <p className={p}>{tx.conselho}</p>
               </div>
 
+              {pessoal && (
+                <div id="arcano-pessoal" className={bloco}>
+                  <h2 className={h2}>{ui.hArcanoPessoal(nome)}</h2>
+                  <p className={p}>{pessoal}</p>
+                  <div className="rounded-2xl border border-line bg-card p-6 flex flex-col gap-2">
+                    <span className="text-xs font-bold tracking-[0.16em] uppercase text-gold">{ui.comoCalcularRotulo}</span>
+                    <p className="text-base leading-relaxed text-ink/80">{ui.comoCalcular}</p>
+                  </div>
+                </div>
+              )}
+
               <div id="sim-ou-nao" className={bloco}>
                 <h2 className={h2}>{ui.hSimOuNao(nome)}</h2>
                 <div className="flex flex-col sm:flex-row sm:items-start gap-4">
@@ -252,6 +279,35 @@ export default function ArcanoPagina({ lang, meta }: { lang: ArcanoLang; meta: A
                   <p className={p}>{tx.simOuNao.texto}</p>
                 </div>
               </div>
+
+              {combinacoes.length > 0 && (
+                <div id="combinacoes" className="flex flex-col gap-8 scroll-mt-28">
+                  <div className="flex flex-col gap-4">
+                    <h2 className={h2}>{ui.hCombinacoes(nome)}</h2>
+                    <p className={p}>{ui.combinacoesIntro(nome)}</p>
+                  </div>
+                  <ul className="flex flex-col gap-4">
+                    {combinacoes.map((c) => {
+                      const outra = nomeDe(c.carta, lang);
+                      return (
+                        <li key={c.com} className="rounded-2xl border border-line bg-card p-6 flex flex-col gap-4">
+                          <div className="flex flex-col gap-2">
+                            <h3 className="font-display font-bold text-lg sm:text-xl text-ink">{ui.par(nome, outra)}</h3>
+                            <p className="text-base sm:text-lg leading-relaxed text-ink/80">{c.texto}</p>
+                          </div>
+                          <Link
+                            href={urlDe(c.carta, lang)}
+                            className="self-start inline-flex items-center gap-2 text-sm font-semibold text-violet hover:text-ink transition-colors"
+                          >
+                            {ui.verCarta(outra)}
+                            <span aria-hidden="true">→</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
 
               {/* Perguntas de autoconhecimento + ponte para o caderno */}
               <div id="reflexao" className="scroll-mt-28 rounded-3xl border border-line bg-card p-6 sm:p-10 flex flex-col gap-8">

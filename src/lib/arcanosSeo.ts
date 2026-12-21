@@ -3,6 +3,7 @@ import {
   ARCANOS_BASE,
   ARCANOS_UI,
   SITE_URL,
+  aliasesDe,
   getTexto,
   menoresUrl,
   nomeDe,
@@ -71,7 +72,10 @@ export function metaMenores(lang: ArcanoLang): Metadata {
 export function metaCarta(lang: ArcanoLang, m: ArcanoMeta): Metadata {
   const ui = ARCANOS_UI[lang];
   const tx = getTexto(lang, m.n);
-  const titulo = m.tipo === "menor" ? ui.menores.tituloSeo(nomeDe(m, lang)) : ui.tituloSeo(nomeDe(m, lang));
+  const titulo =
+    m.tipo === "menor"
+      ? ui.menores.tituloSeo(nomeDe(m, lang), aliasesDe(m, lang))
+      : ui.tituloSeo(nomeDe(m, lang), m.romano);
   const url = `${SITE_URL}${urlDe(m, lang)}`;
   const img = imagemArcano(m);
   return {
