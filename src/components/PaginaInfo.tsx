@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useLang } from "@/lib/i18n";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import BotaoCookies from "@/components/BotaoCookies";
+import { EMPRESA } from "@/lib/empresa";
 
 export type Secao = { titulo: string; corpo: ReactNode };
 type Conteudo = { eyebrow: string; titulo: string; atualizacao: string; intro?: ReactNode; secoes: Secao[] };
@@ -53,11 +55,15 @@ export default function PaginaInfo({ pt, es }: { pt: Conteudo; es: Conteudo }) {
 
       <footer className="bg-ink text-white/70 border-t border-white/10 py-8 mt-auto">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
-          <span>© 2026 O Caminho das Cartas • ocaminhodascartas.com.br</span>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col items-center sm:items-start gap-2 text-center sm:text-left leading-relaxed">
+            <span>© 2026 O Caminho das Cartas • ocaminhodascartas.com.br</span>
+            <span>{EMPRESA.nome} · CNPJ {EMPRESA.cnpj} · {EMPRESA.email}</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/termos" className="text-amber hover:underline">{isEs ? "Términos de uso" : "Termos de uso"}</Link>
             <Link href="/privacidade" className="text-amber hover:underline">{isEs ? "Privacidad" : "Privacidade"}</Link>
             <Link href="/atendimento" className="text-amber hover:underline">{isEs ? "Atención" : "Atendimento"}</Link>
+            <BotaoCookies lang={lang} className="text-amber hover:underline" />
           </div>
         </div>
       </footer>

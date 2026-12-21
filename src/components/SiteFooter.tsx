@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Lang, UI_TEXT } from "@/lib/i18n";
+import { EMPRESA } from "@/lib/empresa";
+import BotaoCookies from "@/components/BotaoCookies";
 
 export default function SiteFooter({ lang, homeHref = "" }: { lang: Lang; homeHref?: string }) {
   const t = UI_TEXT[lang];
@@ -44,8 +46,12 @@ export default function SiteFooter({ lang, homeHref = "" }: { lang: Lang; homeHr
             </ul>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t border-white/10 text-xs text-white/50">
-          © 2026 O Caminho das Cartas · ocaminhodascartas.com.br
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col gap-2 text-xs leading-relaxed text-white/50">
+          <span>© 2026 O Caminho das Cartas · ocaminhodascartas.com.br</span>
+          <span>
+            {EMPRESA.nome} · CNPJ {EMPRESA.cnpj} · {EMPRESA.email}
+          </span>
+          <BotaoCookies lang={lang} className="self-start text-amber hover:underline" />
         </div>
       </div>
     </footer>

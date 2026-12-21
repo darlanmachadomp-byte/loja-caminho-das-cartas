@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import BotaoCookies from "@/components/BotaoCookies";
+import { EMPRESA } from "@/lib/empresa";
 
 export default function PrivacidadePage() {
   const [lang, setLang] = useLang();
@@ -273,10 +275,16 @@ export default function PrivacidadePage() {
 
       <footer className="bg-ink text-white/70 border-t border-white/10 py-8 mt-auto">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
-          <span>© 2026 O Caminho das Cartas • ocaminhodascartas.com.br</span>
-          <Link href="/" className="text-amber hover:underline">
-            {isEs ? "Volver a la tienda" : "Voltar para a loja"}
-          </Link>
+          <div className="flex flex-col items-center sm:items-start gap-2 text-center sm:text-left leading-relaxed">
+            <span>© 2026 O Caminho das Cartas • ocaminhodascartas.com.br</span>
+            <span>{EMPRESA.nome} · CNPJ {EMPRESA.cnpj} · {EMPRESA.email}</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <BotaoCookies lang={lang} className="text-amber hover:underline" />
+            <Link href="/" className="text-amber hover:underline">
+              {isEs ? "Volver a la tienda" : "Voltar para a loja"}
+            </Link>
+          </div>
         </div>
       </footer>
     </main>
