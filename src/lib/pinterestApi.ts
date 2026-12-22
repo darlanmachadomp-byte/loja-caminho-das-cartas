@@ -14,7 +14,9 @@ export async function enviarCompraPinterest(session: Stripe.Checkout.Session, em
 
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
   const md = session.metadata || {};
-  const userData: Record<string, unknown> = { em: [sha256(email.trim().toLowerCase())] };
+  const emailHash = sha256(email.trim().toLowerCase());
+  // external_id: o mesmo e-mail codificado, para o Pinterest ligar compras da mesma pessoa
+  const userData: Record<string, unknown> = { em: [emailHash], external_id: [emailHash] };
   if (md.pin_ip) userData.client_ip_address = md.pin_ip;
   if (md.pin_ua) userData.client_user_agent = md.pin_ua;
   if (md.pin_epik) userData.click_id = md.pin_epik;
