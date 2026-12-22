@@ -198,8 +198,8 @@ export default function Storefront({ artigos = [] }: { artigos?: ArtigoResumo[] 
 
         {/* ================= TEMAS ================= */}
         <section id="temas" className="bg-parch/60 border-y border-line">
-          <div className="max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24 flex flex-col gap-12">
-            {sectionHead(t.temasEyebrow, t.temasTitulo, t.temasSub)}
+          <div className="max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24 flex flex-col gap-6">
+            <h2 className="text-xs font-bold tracking-[0.16em] uppercase text-violet">{t.temasTitulo}</h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
               {categoryCards.map((c) => (
                 <button
