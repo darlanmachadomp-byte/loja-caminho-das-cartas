@@ -369,6 +369,7 @@ export default function ArcanoPagina({ lang, meta }: { lang: ArcanoLang; meta: A
             <aside className="hidden lg:block lg:col-span-4">
               <div className="sticky top-28">
                 <ProdutoPonte
+                  empilhado
                   id={produtos.principal}
                   lang={lang}
                   eyebrow={ui.principalEyebrow}

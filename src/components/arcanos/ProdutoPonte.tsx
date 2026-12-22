@@ -11,6 +11,7 @@ export default function ProdutoPonte({
   texto,
   botao,
   tone = "light",
+  empilhado = false,
 }: {
   id: string;
   lang: ArcanoLang;
@@ -19,6 +20,8 @@ export default function ProdutoPonte({
   texto: string;
   botao: string;
   tone?: "light" | "dark";
+  // Na lateral estreita do computador: preço em cima e botão inteiro embaixo, sem quebrar o texto
+  empilhado?: boolean;
 }) {
   const book = findProductById(id);
   if (!book) return null;
@@ -54,8 +57,8 @@ export default function ProdutoPonte({
 
       <p className={`text-base leading-relaxed ${dark ? "text-white/85" : "text-ink/80"}`}>{texto}</p>
 
-      <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-        <div className="flex items-baseline gap-2">
+      <div className={`flex flex-col gap-4 ${empilhado ? "" : "sm:flex-row sm:items-center sm:gap-6"}`}>
+        <div className="flex items-baseline gap-2 whitespace-nowrap">
           {desconto > 0 && (
             <span className={`text-sm line-through ${dark ? "text-white/50" : "text-muted"}`}>
               {ui.deAntigo} {formatPrice(book.precoAntigoCents, book.currency)}
@@ -65,9 +68,12 @@ export default function ProdutoPonte({
         </div>
         <Link
           href={`/produto/${book.id}`}
-          className="inline-flex items-center justify-center h-12 px-6 rounded-full bg-amber text-ink text-base font-semibold hover:bg-amber-dark transition-colors sm:ml-auto"
+          className={`inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-amber text-ink text-base font-semibold whitespace-nowrap hover:bg-amber-dark transition-colors ${
+            empilhado ? "w-full" : "sm:ml-auto"
+          }`}
         >
-          {botao} →
+          {botao}
+          <span aria-hidden="true">→</span>
         </Link>
       </div>
     </div>

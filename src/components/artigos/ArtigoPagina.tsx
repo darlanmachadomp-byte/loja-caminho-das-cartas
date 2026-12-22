@@ -62,8 +62,9 @@ export default function ArtigoPagina({ artigo }: { artigo: Artigo }) {
     ],
   };
 
-  const ponte = (
+  const ponte = (empilhado = false) => (
     <ProdutoPonte
+      empilhado={empilhado}
       id={artigo.produto.id}
       lang="pt"
       eyebrow={artigo.produto.eyebrow}
@@ -158,7 +159,7 @@ export default function ArtigoPagina({ artigo }: { artigo: Artigo }) {
               </div>
 
               {/* Indicação do e-book no fim, no celular (no computador ela fica na lateral) */}
-              <div className="lg:hidden">{ponte}</div>
+              <div className="lg:hidden">{ponte()}</div>
 
               <p className="text-sm leading-relaxed text-muted border-t border-line pt-8">
                 {artigo.aviso ||
@@ -167,7 +168,7 @@ export default function ArtigoPagina({ artigo }: { artigo: Artigo }) {
             </article>
 
             <aside className="hidden lg:block lg:col-span-4">
-              <div className="sticky top-28">{ponte}</div>
+              <div className="sticky top-28">{ponte(true)}</div>
             </aside>
           </div>
         </section>
