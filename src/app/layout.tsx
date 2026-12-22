@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import MetaPixel from "@/components/MetaPixel";
+import PinterestTag from "@/components/PinterestTag";
 import AvisoCookies from "@/components/AvisoCookies";
 import BotaoInstagram from "@/components/BotaoInstagram";
 import { Analytics } from "@vercel/analytics/next";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BotaoInstagram />
         <AvisoCookies />
         <MetaPixel />
+        <PinterestTag />
         <Analytics />
       </body>
     </html>

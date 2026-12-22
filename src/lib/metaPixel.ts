@@ -1,6 +1,9 @@
 "use client";
 
 import { EbookItem } from "@/data/catalog";
+import { trackPinterest } from "@/lib/pinterestTag";
+
+// Cada evento vai para o Pixel da Meta e para a Tag do Pinterest (os dois só com cookies aceitos).
 
 declare global {
   interface Window {
@@ -48,6 +51,7 @@ export function trackViewContent(book: EbookItem) {
     value: Number((book.precoCents / 100).toFixed(2)),
     currency: book.currency.toUpperCase(),
   });
+  trackPinterest("pagevisit", pinItens([book]));
 }
 
 export function trackAddToCart(book: EbookItem) {
@@ -59,6 +63,7 @@ export function trackAddToCart(book: EbookItem) {
     value: Number((book.precoCents / 100).toFixed(2)),
     currency: book.currency.toUpperCase(),
   });
+  trackPinterest("addtocart", pinItens([book]));
 }
 
 export function trackInitiateCheckout(products: EbookItem[]) {
@@ -73,6 +78,7 @@ export function trackInitiateCheckout(products: EbookItem[]) {
     value: Number((totalCents / 100).toFixed(2)),
     currency,
   });
+  trackPinterest("initiatecheckout", pinItens(products));
 }
 
 export function trackPurchase(data: {
@@ -99,4 +105,30 @@ export function trackPurchase(data: {
     },
     data.sessionId
   );
+  // Mesmo ID que a API de conversões usa no servidor: o Pinterest conta a compra uma vez só
+  trackPinterest("checkout", {
+    event_id: data.sessionId,
+    order_id: data.sessionId,
+    value: Number(data.value.toFixed(2)),
+    currency: data.currency.toUpperCase(),
+    order_quantity: Math.max(1, data.productIds.length),
+    line_items: data.productIds.map((id) => ({ product_id: id, product_quantity: 1 })),
+  });
+}
+
+function pinItens(products: EbookItem[]) {
+  const currency = products[0]?.currency.toUpperCase() || "BRL";
+  const totalCents = products.reduce((sum, p) => sum + p.precoCents, 0);
+  return {
+    value: Number((totalCents / 100).toFixed(2)),
+    currency,
+    order_quantity: products.length,
+    line_items: products.map((p) => ({
+      product_id: p.id,
+      product_name: p.titulo,
+      product_category: p.categoria,
+      product_price: Number((p.precoCents / 100).toFixed(2)),
+      product_quantity: 1,
+    })),
+  };
 }

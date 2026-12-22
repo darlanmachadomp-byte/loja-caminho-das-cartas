@@ -122,8 +122,11 @@ export default function PrivacidadePage() {
                   (autenticación, biblioteca privada de PDFs y datos de la
                   carta del día), <strong>Brevo</strong> (envío de correos,
                   como el enlace de acceso y la carta del día),{" "}
-                  <strong>Vercel</strong> (alojamiento del sitio) y{" "}
-                  <strong>Meta</strong> (medición de anuncios mediante Pixel).
+                  <strong>Vercel</strong> (alojamiento del sitio),{" "}
+                  <strong>Meta</strong> y <strong>Pinterest</strong> (medición de
+                  anuncios mediante Pixel y Tag, solo si aceptas las cookies; al
+                  comprar, Pinterest recibe tu correo en formato codificado
+                  irreversible para confirmar la venta).
                 </p>
               </section>
 
@@ -231,8 +234,11 @@ export default function PrivacidadePage() {
                   hospedagem privada dos PDFs, e também os dados da carta do
                   dia), <strong>Brevo</strong> (envio dos e-mails, como o link
                   de acesso e a carta do dia), <strong>Vercel</strong>{" "}
-                  (hospedagem do site) e <strong>Meta</strong> (mensuração de
-                  anúncios via Pixel).
+                  (hospedagem do site), <strong>Meta</strong> e{" "}
+                  <strong>Pinterest</strong> (mensuração de anúncios via Pixel e
+                  Tag, só se você aceitar os cookies; na compra, o Pinterest
+                  recebe o seu e-mail em formato codificado irreversível para
+                  confirmar a venda).
                 </p>
               </section>
 

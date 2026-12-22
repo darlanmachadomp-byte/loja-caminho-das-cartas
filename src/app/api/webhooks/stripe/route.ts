@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { findProductById } from "@/data/catalog";
+import { enviarCompraPinterest } from "@/lib/pinterestApi";
 
 export async function POST(req: Request) {
   const sig = req.headers.get("stripe-signature");
@@ -73,6 +74,9 @@ export async function POST(req: Request) {
           .from("user_library")
           .upsert(rows, { onConflict: "customer_email,ebook_id" });
       }
+
+      // 3. Avisar o Pinterest da compra (API de conversões). Falha aqui não atrapalha o pedido.
+      await enviarCompraPinterest(session, email, rawIds);
     }
   }
 

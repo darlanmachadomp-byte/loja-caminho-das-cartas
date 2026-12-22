@@ -1,5 +1,6 @@
 "use client";
 
+import { dadosAnunciosCheckout } from "@/lib/pinterestTag";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -128,7 +129,8 @@ export default function FinalizarCompra() {
     let instancia: EmbeddedCheckout | null = null;
     let cancelado = false;
     const ofertaId = comOferta?.id;
-    const corpo = JSON.stringify({ itemIds: itens.map((p) => p.id), lang, oferta: ofertaId });
+    const anuncios = dadosAnunciosCheckout();
+    const corpo = JSON.stringify({ itemIds: itens.map((p) => p.id), lang, oferta: ofertaId, anuncios });
 
     // Sem a chave pública na Vercel, a loja segue com o checkout na página da Stripe, como antes.
     async function paginaDaStripe() {
@@ -157,7 +159,7 @@ export default function FinalizarCompra() {
           const res = await fetch("/api/checkout", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ itemIds: itens.map((p) => p.id), lang, oferta: ofertaId, modo: "embutido" }),
+            body: JSON.stringify({ itemIds: itens.map((p) => p.id), lang, oferta: ofertaId, modo: "embutido", anuncios }),
           });
           const data = await res.json();
           if (!res.ok || !data.clientSecret) throw new Error(data.error || "erro");

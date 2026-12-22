@@ -14,6 +14,21 @@ const TEXTO_BOTAO = {
   es: "PDF disponible al instante, tras el pago. Garantía de 7 días: si no te gusta, te devolvemos el dinero.",
 };
 
+// Dados para a API de conversões do Pinterest, só quando a pessoa aceitou os cookies de anúncios.
+// Ficam nos metadados da sessão e o webhook usa ao confirmar o pagamento.
+function dadosPinterest(req: Request, anuncios: unknown): Record<string, string> {
+  const a = anuncios as { ok?: unknown; epik?: unknown } | undefined;
+  if (!a || a.ok !== true) return {};
+  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+  const ua = req.headers.get("user-agent") || "";
+  return {
+    pin_ok: "1",
+    ...(ip ? { pin_ip: ip.slice(0, 100) } : {}),
+    ...(ua ? { pin_ua: ua.slice(0, 500) } : {}),
+    ...(typeof a.epik === "string" && a.epik ? { pin_epik: a.epik.slice(0, 500) } : {}),
+  };
+}
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
@@ -109,6 +124,7 @@ export async function POST(req: Request) {
         product_ids: [...sameCurrencyProducts.map((p) => p.id), ...(oferta ? [oferta.id] : [])].join(","),
         ...(oferta ? { oferta: oferta.id } : {}),
         lang,
+        ...dadosPinterest(req, body?.anuncios),
       },
       ...(embutido
         ? {
