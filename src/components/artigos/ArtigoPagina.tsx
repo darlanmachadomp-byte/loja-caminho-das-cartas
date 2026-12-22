@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ArcanosShell from "@/components/arcanos/ArcanosShell";
+import CartaDoDia from "@/components/CartaDoDia";
 import ProdutoPonte from "@/components/arcanos/ProdutoPonte";
 import { SITE_URL } from "@/data/arcanos";
 import { ARTIGOS_BASE, urlArtigo, type Artigo } from "@/data/artigos";
@@ -170,6 +171,9 @@ export default function ArtigoPagina({ artigo }: { artigo: Artigo }) {
             </aside>
           </div>
         </section>
+
+        {/* Cadastro da carta do dia: o mesmo bloco das páginas das cartas, no fim de todo artigo */}
+        <CartaDoDia lang="pt" />
       </main>
     </ArcanosShell>
   );
