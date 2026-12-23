@@ -1645,24 +1645,34 @@ export const CATALOGO_ES: EbookItem[] = [
     },
     previewPages: [
       {
-        title: "Índice",
-        subtitle: "Seis partes, de las hierbas de la feria a las fechas del año",
+        title: "Las hierbas dulces",
+        subtitle: "Manzanilla, canela, eucalipto y claveles, con fotografías reales",
         image: "/images/previews/es_banos_hierbas_p1.jpg",
       },
       {
         title: "Las hierbas de la feria",
-        subtitle: "Las amargas que limpian y las dulces que atraen, con fotografías reales",
+        subtitle: "Las amargas que limpian y las dulces que atraen",
         image: "/images/previews/es_banos_hierbas_p2.jpg",
       },
       {
-        title: "El baño de ruda",
-        subtitle: "Cada baño con lo que necesitas, cómo se hace y sus cuidados",
+        title: "La limpia con huevo",
+        subtitle: "La práctica de México para recoger la energía cargada",
         image: "/images/previews/es_banos_hierbas_p3.jpg",
       },
       {
-        title: "El baño de rosas, miel y canela",
-        subtitle: "Primero se limpia, después se endulza: los baños de amor",
+        title: "El baño de ruda",
+        subtitle: "Para alejar las malas energías, la envidia y el mal de ojo",
         image: "/images/previews/es_banos_hierbas_p4.jpg",
+      },
+      {
+        title: "El baño de rosas, miel y canela",
+        subtitle: "Para el amor propio y las energías románticas",
+        image: "/images/previews/es_banos_hierbas_p5.jpg",
+      },
+      {
+        title: "El baño de albahaca",
+        subtitle: "Para abrir caminos y atraer la buena suerte",
+        image: "/images/previews/es_banos_hierbas_p6.jpg",
       },
     ],
     avaliacoes: [],
