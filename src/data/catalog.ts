@@ -1608,6 +1608,67 @@ export const CATALOGO_ES: EbookItem[] = [
     relatedIds: ["la-clave-pictorica-del-tarot-es", "descifrando-78-arcanos-es", "cuaderno-de-tiradas-es"],
     storagePath: "el-tarot-de-los-bohemios-papus-o-caminho-das-cartas.pdf",
   },
+  {
+    id: "proteccion-amor-prosperidad-hierbas-es",
+    lang: "es",
+    currency: "usd",
+    titulo: "Protección, amor y prosperidad con hierbas",
+    subtitulo: "Los baños ancestrales de Latinoamérica",
+    categoria: "Espiritualidade",
+    badge: "Lanzamiento",
+    precoCents: 700,
+    precoAntigoCents: 1400,
+    paginas: "50 páginas ilustradas",
+    capa: "/images/cover_es_banos_hierbas.jpg",
+    hasOwnTypography: true,
+    destaqueHero: false,
+    resumo:
+      "Los baños de hierbas que se hacen desde México hasta la Argentina, reunidos según lo que hace cada uno: limpiar, proteger, atraer el amor y llamar la prosperidad, con las fechas en que se hacen.",
+    descricaoCompleta: [
+      "A fin de año, en las plazas de mercado de Bogotá se venden atados de ruda, romero, laurel y albahaca. En el Perú se prepara un baño de flores para recibir el año o el cumpleaños. En Corrientes y en el Paraguay, el primero de agosto empieza con caña con ruda. En Brasil, quien siente el peso de los días se da un baño de sal gruesa. Este libro reúne esas costumbres, tal como se practican hoy en las casas y en los mercados.",
+      "Todas siguen el mismo orden: primero se limpia, después se endulza. Primero se quita lo que pesa, con hierbas amargas o con sal. Después se llama lo que uno quiere, con hierbas dulces, con flores, con miel. Por eso los baños están juntados según lo que hace cada uno.",
+      "Recorres las hierbas de la feria y cómo se prepara un baño, los baños para limpiar (sal gruesa, el baño amargo de fin de año, la limpia con huevo y el de 7 hierbas), los de protección con ruda, sahumerio y la caña con ruda, los de amor con rosas, miel y canela, los de prosperidad con albahaca, laurel y romero, y las fechas en que todo esto se hace con más ganas: la noche de Año Nuevo, tu cumpleaños y el primero de agosto.",
+      "Casi todo se consigue en la feria o en el mercado de tu barrio, y cada baño trae lo que necesitas, cómo se hace y los cuidados que enseñan quienes usan las hierbas desde siempre.",
+    ],
+    topicos: [
+      "Las hierbas amargas que limpian y las dulces que atraen, con fotografías reales",
+      "Cómo se prepara un baño, paso a paso, y qué hacer si no consigues una hierba",
+      "Baños para limpiar, para la protección, para el amor y para la prosperidad",
+      "La noche de Año Nuevo, tu cumpleaños y el primero de agosto",
+      "Los cuidados de siempre y de dónde viene cada costumbre",
+    ],
+    fichaTecnica: {
+      formato: "PDF Digital Ilustrado (50 páginas)",
+      idioma: "Español",
+      acesso: "Inmediato y de por vida en Mi Cuenta",
+      dispositivos: "Celular, tablet, computadora o impreso",
+    },
+    previewPages: [
+      {
+        title: "Índice",
+        subtitle: "Seis partes, de las hierbas de la feria a las fechas del año",
+        image: "/images/previews/es_banos_hierbas_p1.jpg",
+      },
+      {
+        title: "Las hierbas de la feria",
+        subtitle: "Las amargas que limpian y las dulces que atraen, con fotografías reales",
+        image: "/images/previews/es_banos_hierbas_p2.jpg",
+      },
+      {
+        title: "El baño de ruda",
+        subtitle: "Cada baño con lo que necesitas, cómo se hace y sus cuidados",
+        image: "/images/previews/es_banos_hierbas_p3.jpg",
+      },
+      {
+        title: "El baño de rosas, miel y canela",
+        subtitle: "Primero se limpia, después se endulza: los baños de amor",
+        image: "/images/previews/es_banos_hierbas_p4.jpg",
+      },
+    ],
+    avaliacoes: [],
+    relatedIds: ["el-camino-fuera-del-cuerpo-es", "cristales-del-camino-es", "los-caminos-de-la-astrologia-es"],
+    storagePath: "proteccion-amor-y-prosperidad-con-hierbas.pdf",
+  },
 ];
 
 /* ==========================================================================

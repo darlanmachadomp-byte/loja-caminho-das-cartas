@@ -20,6 +20,7 @@ export const AMOSTRAS: Record<string, { paginas: number; total: number }> = {
   "cuaderno-de-tiradas-es": { paginas: 9, total: 82 },
   "la-clave-pictorica-del-tarot-es": { paginas: 16, total: 155 },
   "el-tarot-de-los-bohemios-es": { paginas: 32, total: 312 },
+  "proteccion-amor-prosperidad-hierbas-es": { paginas: 5, total: 50 },
 };
 
 export function paginasDaAmostra(id: string): string[] {
