@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ALL_EBOOKS, EbookItem, findProductById } from "@/data/catalog";
+import { ALL_PRODUCTS, EbookItem, findProductById } from "@/data/catalog";
 import ProductPageClient from "@/components/ProductPageClient";
 
 const SITE_URL = (
@@ -8,7 +8,7 @@ const SITE_URL = (
 ).replace(/\/$/, "");
 
 export function generateStaticParams() {
-  return ALL_EBOOKS.map((book) => ({ id: book.id }));
+  return ALL_PRODUCTS.map((book) => ({ id: book.id }));
 }
 
 export async function generateMetadata({
@@ -77,26 +77,38 @@ export default async function ProductPage({
   const paises =
     book.lang === "es" ? ["ES", "MX", "AR", "CO", "CL", "PE", "UY", "EC", "US"] : ["BR", "PT"];
 
+  const productUrl = `${SITE_URL}/produto/${book.id}`;
+  // Capa + até 3 páginas de prévia do próprio livro (imagens do produto, rastreáveis)
+  const imagens = [
+    book.capa,
+    ...book.previewPages.map((pg) => pg.image).filter((img): img is string => Boolean(img)).slice(0, 3),
+  ].map((img) => `${SITE_URL}${img}`);
+
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${productUrl}#produto`,
     name: `${book.titulo} — ${book.subtitulo}`,
     description: book.resumo,
-    image: [`${SITE_URL}${book.capa}`],
-    inLanguage: book.lang === "es" ? "es" : "pt-BR",
+    url: productUrl,
+    sku: book.id,
+    category: book.categoria,
+    image: imagens,
     brand: {
       "@type": "Brand",
       name: "O Caminho das Cartas",
     },
     offers: {
       "@type": "Offer",
-      url: `${SITE_URL}/produto/${book.id}`,
+      url: productUrl,
       priceCurrency: moeda,
       price: (book.precoCents / 100).toFixed(2),
       availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
       seller: {
         "@type": "Organization",
         name: "O Caminho das Cartas",
+        url: SITE_URL,
       },
       // E-book em PDF: entrega digital imediata, sem frete.
       shippingDetails: {

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { ALL_EBOOKS } from "@/data/catalog";
+import { ALL_PRODUCTS } from "@/data/catalog";
 import { ARCANOS_BASE, TODOS_ARCANOS, menoresUrl, urlDe } from "@/data/arcanos";
 import { ARTIGOS, ARTIGOS_BASE, urlArtigo } from "@/data/artigos";
 
@@ -10,7 +10,7 @@ const BASE_URL = (
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  const productUrls: MetadataRoute.Sitemap = ALL_EBOOKS.map((book) => ({
+  const productUrls: MetadataRoute.Sitemap = ALL_PRODUCTS.map((book) => ({
     url: `${BASE_URL}/produto/${book.id}`,
     lastModified: now,
     changeFrequency: "weekly",
