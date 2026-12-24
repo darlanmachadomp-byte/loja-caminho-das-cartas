@@ -2,6 +2,7 @@ import Link from "next/link";
 import ArcanosShell from "@/components/arcanos/ArcanosShell";
 import CartaDoDia from "@/components/CartaDoDia";
 import ProdutoPonte from "@/components/arcanos/ProdutoPonte";
+import OrderBumpArtigo from "./OrderBumpArtigo";
 import { SITE_URL } from "@/data/arcanos";
 import { ARTIGOS_BASE, urlArtigo, type Artigo } from "@/data/artigos";
 import { h2, h3, p } from "./estilos";
@@ -158,8 +159,12 @@ export default function ArtigoPagina({ artigo }: { artigo: Artigo }) {
                 </div>
               </div>
 
-              {/* Indicação do e-book no fim, no celular (no computador ela fica na lateral) */}
-              <div className="lg:hidden">{ponte()}</div>
+              {/* Order bump no fim de todo artigo, no celular e no computador */}
+              <OrderBumpArtigo
+                id={artigo.orderBump?.id ?? artigo.produto.id}
+                eyebrow={artigo.orderBump?.eyebrow ?? "Leve para a sua mesa"}
+                texto={artigo.orderBump?.texto ?? artigo.produto.texto}
+              />
 
               <p className="text-sm leading-relaxed text-muted border-t border-line pt-8">
                 {artigo.aviso ||

@@ -1,13 +1,24 @@
 import type { Artigo, ArtigoResumo } from "./types";
 import { numerologia2027 } from "./numerologia-2027";
 import { arcanoRegente2027 } from "./arcano-regente-2027";
+import { depoisDoTermino } from "./depois-do-termino";
+import { ansiedadeComOFuturo } from "./ansiedade-com-o-futuro";
+import { mudancaDeEmprego } from "./mudanca-de-emprego";
+import { decisaoDificil } from "./decisao-dificil";
 
 export type { Artigo, ArtigoResumo } from "./types";
 
 export const ARTIGOS_BASE = "/artigos";
 
 // Mais novos primeiro
-export const ARTIGOS: Artigo[] = [arcanoRegente2027, numerologia2027];
+export const ARTIGOS: Artigo[] = [
+  decisaoDificil,
+  mudancaDeEmprego,
+  ansiedadeComOFuturo,
+  depoisDoTermino,
+  arcanoRegente2027,
+  numerologia2027,
+];
 
 export const urlArtigo = (a: Artigo) => `${ARTIGOS_BASE}/${a.slug}`;
 

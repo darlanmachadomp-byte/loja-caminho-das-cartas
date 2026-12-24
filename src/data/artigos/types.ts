@@ -24,6 +24,8 @@ export type Artigo = {
   faq: { q: string; a: string }[];
   // E-book indicado no fim do artigo
   produto: { id: string; eyebrow: string; titulo: string; texto: string; botao: string };
+  // Order bump no fim do artigo (se ficar vazio, usa o mesmo e-book e texto de "produto")
+  orderBump?: { id: string; eyebrow: string; texto: string };
   Corpo: ComponentType;
 };
 
