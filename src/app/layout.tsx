@@ -5,6 +5,7 @@ import PinterestTag from "@/components/PinterestTag";
 import AvisoCookies from "@/components/AvisoCookies";
 import BotaoInstagram from "@/components/BotaoInstagram";
 import { Analytics } from "@vercel/analytics/next";
+import { lojaJsonLd } from "@/lib/lojaJsonLd";
 import "./globals.css";
 
 // Fonte principal sem serifa (pedido do Darlan): uma família só, em vários pesos
@@ -47,6 +48,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={jakarta.variable}>
       <body className="font-sans antialiased bg-paper text-ink">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(lojaJsonLd) }}
+        />
         {children}
         <BotaoInstagram />
         <AvisoCookies />

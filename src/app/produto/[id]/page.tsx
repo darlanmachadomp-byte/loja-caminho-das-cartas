@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ALL_PRODUCTS, EbookItem, findProductById } from "@/data/catalog";
 import ProductPageClient from "@/components/ProductPageClient";
+import { LOJA_ID, PAISES_ES, PAISES_PT } from "@/lib/lojaJsonLd";
 
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.ocaminhodascartas.com.br"
@@ -74,8 +75,7 @@ export default async function ProductPage({
 
   // Países onde cada versão é vendida (dados estruturados de envio e devolução)
   const moeda = book.currency === "usd" ? "USD" : "BRL";
-  const paises =
-    book.lang === "es" ? ["ES", "MX", "AR", "CO", "CL", "PE", "UY", "EC", "US"] : ["BR", "PT"];
+  const paises = book.lang === "es" ? PAISES_ES : PAISES_PT;
 
   const productUrl = `${SITE_URL}/produto/${book.id}`;
   // Capa + até 3 páginas de prévia do próprio livro (imagens do produto, rastreáveis)
@@ -106,7 +106,8 @@ export default async function ProductPage({
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: {
-        "@type": "Organization",
+        "@type": "OnlineStore",
+        "@id": LOJA_ID,
         name: "O Caminho das Cartas",
         url: SITE_URL,
       },
@@ -128,15 +129,7 @@ export default async function ProductPage({
           transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
         },
       },
-      // Garantia incondicional de 7 dias: reembolso integral, sem custo.
-      hasMerchantReturnPolicy: {
-        "@type": "MerchantReturnPolicy",
-        applicableCountry: paises,
-        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-        merchantReturnDays: 7,
-        returnFees: "https://schema.org/FreeReturn",
-        refundType: "https://schema.org/FullRefund",
-      },
+      // A política de devolução (garantia de 7 dias) fica declarada uma vez na loja (layout).
     },
     ...(book.avaliacoes.length > 0
       ? {
