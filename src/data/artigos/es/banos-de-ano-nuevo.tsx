@@ -96,7 +96,7 @@ function Corpo() {
         </p>
         <p className={p}>
           Para que no te agarre el apuro, compra las hierbas el 30 o la mañana del 31, cuando los puestos todavía
-          tienen de todo. Las puedes hervir las dos ollas a la vez y dejarlas entibiando mientras te duchas.
+          tienen de todo. Puedes hervir las dos ollas a la vez y dejarlas entibiando mientras te duchas.
         </p>
         <p className={p}>
           Si te gusta la idea de empezar limpiando, vale la pena conocer también{" "}
