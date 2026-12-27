@@ -167,8 +167,8 @@ export const banoDeRuda: Artigo = {
     largura: 1200,
     altura: 630,
   },
-  publicado: "2026-12-26",
-  atualizado: "2026-12-26",
+  publicado: "2026-12-27",
+  atualizado: "2026-12-27",
   minutosLeitura: 6,
   aviso:
     "Los baños de hierbas son una práctica tradicional y espiritual. No reemplazan la atención médica ni psicológica, y no deben beberse.",
