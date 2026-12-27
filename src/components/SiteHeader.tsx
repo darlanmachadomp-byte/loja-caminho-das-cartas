@@ -39,9 +39,13 @@ export default function SiteHeader({
   // Arcanos Menores: a página dos 56 e as cartas dos quatro naipes
   const naMenores =
     naSecaoCartas && /(\/arcanos-menores|-de-(paus|copas|espadas|ouros|bastos|oros))$/.test(pathname);
+  // Blog: os artigos, com endereço próprio em cada idioma
+  const blogHref = lang === "es" ? "/articulos" : "/artigos";
+  const naSecaoBlog = pathname.startsWith("/artigos") || pathname.startsWith("/articulos");
   const conteudos = [
     { href: cartasHref, label: t.navSignificado, ativo: naSecaoCartas && !naMenores },
     { href: `${cartasHref}/arcanos-menores`, label: t.navMenores, ativo: naMenores },
+    { href: blogHref, label: t.navBlog, ativo: naSecaoBlog },
   ];
   // "Dúvidas" fica do lado direito, depois do traço; os outros links da loja ficam à esquerda
   const ehDuvidas = (n: NavItem) => n.href.endsWith("#duvidas");
@@ -122,8 +126,8 @@ export default function SiteHeader({
       </header>
 
       {/* Segunda linha: à esquerda os links da loja, um traço, à direita os conteúdos e Dúvidas.
-          No celular a linha inteira rola para o lado. Para incluir Arcanos Menores ou Blog
-          no futuro, é só acrescentar um item em "conteudos". */}
+          No celular a linha inteira rola para o lado. Para incluir outro link de conteúdo,
+          é só acrescentar um item em "conteudos". */}
       <nav aria-label="Menu" className="bg-ink border-b border-white/10">
         <ul className="max-w-6xl mx-auto px-4 sm:px-8 h-12 flex items-center gap-6 sm:gap-8 overflow-x-auto whitespace-nowrap text-sm font-medium [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {navLoja.map((n) => (

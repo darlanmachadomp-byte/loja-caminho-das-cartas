@@ -190,6 +190,7 @@ export const UI_TEXT = {
     navSignificado: "Arcanos Maiores",
     navMenores: "Arcanos Menores",
     navArtigos: "Artigos",
+    navBlog: "Blog",
     heroEyebrow: "Loja de e-books esotéricos",
     heroTitulo: "Guias práticos para ler os sinais do seu caminho.",
     heroSub:
@@ -397,6 +398,7 @@ export const UI_TEXT = {
     navSignificado: "Arcanos Mayores",
     navMenores: "Arcanos Menores",
     navArtigos: "Artículos",
+    navBlog: "Blog",
     heroEyebrow: "Tienda de e-books esotéricos",
     heroTitulo: "Guías prácticas para leer las señales de tu camino.",
     heroSub:
