@@ -106,9 +106,9 @@ export default function SecaoEbooks({
                   <h3 className="font-display text-base font-bold leading-snug text-ink">{livro.titulo}</h3>
                   <p className="text-xs text-muted">{t.compradoEm(dataCurta(compradoEm, lang))}</p>
                   {minha && (
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-col gap-1 pt-1">
+                      <span className="text-xs font-semibold text-muted">{t.suaNota}</span>
                       <EstrelasNota nota={minha.nota} rotulo={`${t.suaNota}: ${t.estrelas(minha.nota)}`} />
-                      <span className="text-xs text-muted">{t.suaNota}</span>
                     </div>
                   )}
                 </div>
