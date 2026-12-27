@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   EbookItem,
   PreviewPage,
+  ProductReview,
   findProductById,
   formatPrice,
   getDiscountPercent,
@@ -76,6 +77,36 @@ export default function ProductPageClient({
   const [loadingCheckout, setLoadingCheckout] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  // Avaliações de clientes que compraram (feitas em Minha conta), vindas do banco
+  const [avaliacoesClientes, setAvaliacoesClientes] = useState<ProductReview[]>([]);
+  useEffect(() => {
+    let ativo = true;
+    fetch(`/api/avaliacoes/${encodeURIComponent(book.id)}`)
+      .then((r) => (r.ok ? r.json() : { avaliacoes: [] }))
+      .then((d: { avaliacoes?: { autor: string; nota: number; comentario: string; data: string }[] }) => {
+        if (!ativo) return;
+        const es = book.lang === "es";
+        setAvaliacoesClientes(
+          (d.avaliacoes || []).map((a) => ({
+            autor: a.autor || (es ? "Lector verificado" : "Leitor verificado"),
+            nota: a.nota,
+            data: new Date(a.data).toLocaleDateString(es ? "es-ES" : "pt-BR", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+              timeZone: "America/Sao_Paulo",
+            }),
+            texto: a.comentario,
+            verificado: true,
+          }))
+        );
+      })
+      .catch(() => {});
+    return () => {
+      ativo = false;
+    };
+  }, [book.id, book.lang]);
 
   // v51: amostra de 10% (páginas reais do PDF). Sem amostra, usa as prévias com imagem.
   const amostra = AMOSTRAS[book.id];
@@ -171,14 +202,16 @@ export default function ProductPageClient({
     .filter((x): x is EbookItem => x !== undefined && x.lang === activeLang);
   const inCart = cartIds.includes(book.id);
   const discount = getDiscountPercent(book);
-  const hasReviews = book.avaliacoes.length > 0;
-  const avgRating =
-    book.avaliacoes.length > 0
-      ? (
-          book.avaliacoes.reduce((acc, r) => acc + r.nota, 0) /
-          book.avaliacoes.length
-        ).toFixed(1)
-      : "5.0";
+  // As avaliações de clientes aparecem primeiro, depois as que já estavam na página
+  const todasAvaliacoes = [...avaliacoesClientes, ...book.avaliacoes];
+  const hasReviews = todasAvaliacoes.length > 0;
+  const mediaNumero =
+    todasAvaliacoes.length > 0
+      ? todasAvaliacoes.reduce((acc, r) => acc + r.nota, 0) / todasAvaliacoes.length
+      : 5;
+  const avgRating = mediaNumero.toFixed(1);
+  const avgRatingTexto = activeLang === "es" ? avgRating : avgRating.replace(".", ",");
+  const estrelasMedia = Math.round(mediaNumero);
 
   const activeLightboxPage =
     lightboxIdx !== null ? paginas[lightboxIdx] : null;
@@ -245,11 +278,11 @@ export default function ProductPageClient({
                   </div>
                   {hasReviews && (
                   <a href="#avaliacoes" className="inline-flex items-center gap-2 self-start text-sm text-muted hover:text-ink transition-colors">
-                    <Stars count={5} />
-                    <span className="font-bold text-ink">{avgRating}</span>
+                    <Stars count={estrelasMedia} />
+                    <span className="font-bold text-ink">{avgRatingTexto}</span>
                     <span>
-                      ({book.avaliacoes.length}{" "}
-                      {book.avaliacoes.length === 1 ? t.avaliacaoSingular : t.avaliacaoPlural})
+                      ({todasAvaliacoes.length}{" "}
+                      {todasAvaliacoes.length === 1 ? t.avaliacaoSingular : t.avaliacaoPlural})
                     </span>
                   </a>
                   )}
@@ -463,13 +496,13 @@ export default function ProductPageClient({
                 <h2 className="font-display font-bold text-3xl sm:text-4xl leading-tight text-ink">{t.avaliacoesLeitores}</h2>
               </div>
               <div className="flex items-center gap-3 h-12 px-6 rounded-full bg-paper border border-line">
-                <Stars count={5} />
-                <span className="font-display font-bold text-lg text-ink">{avgRating} / 5,0</span>
+                <Stars count={estrelasMedia} />
+                <span className="font-display font-bold text-lg text-ink">{avgRatingTexto} / {activeLang === "es" ? "5.0" : "5,0"}</span>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {book.avaliacoes.map((rev, idx) => (
+              {todasAvaliacoes.map((rev, idx) => (
                 <article key={idx} className="flex flex-col gap-6 rounded-2xl bg-paper border border-line p-6 sm:p-8">
                   <div className="flex items-center justify-between gap-2">
                     <Stars count={rev.nota} />
@@ -479,7 +512,7 @@ export default function ProductPageClient({
                       </span>
                     )}
                   </div>
-                  <p className="text-base leading-relaxed text-ink">“{rev.texto}”</p>
+                  {rev.texto && <p className="text-base leading-relaxed text-ink">“{rev.texto}”</p>}
                   <div className="mt-auto pt-6 border-t border-line flex items-end justify-between gap-2">
                     <div className="flex flex-col gap-1">
                       <span className="text-sm font-bold text-ink">{rev.autor}</span>

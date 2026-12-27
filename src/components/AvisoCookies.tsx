@@ -14,7 +14,7 @@ const TEXTO = {
   pt: {
     titulo: "Sua privacidade",
     texto:
-      "Usamos cookies para lembrar o seu idioma e guardar a sua sacola. Se você permitir, também usamos cookies da Meta e do Pinterest para medir os nossos anúncios.",
+      "Usamos cookies para lembrar o seu idioma e guardar a sua sacola, e o Google usa cookies nos anúncios que aparecem no site. Se você permitir, também usamos cookies da Meta e do Pinterest para medir os nossos anúncios, e os anúncios do Google podem ser personalizados.",
     link: "Política de Privacidade",
     recusar: "Recusar",
     aceitar: "Aceitar",
@@ -22,7 +22,7 @@ const TEXTO = {
   es: {
     titulo: "Tu privacidad",
     texto:
-      "Usamos cookies para recordar tu idioma y guardar tu bolsa de compras. Si lo permites, también usamos cookies de Meta y Pinterest para medir nuestros anuncios.",
+      "Usamos cookies para recordar tu idioma y guardar tu bolsa de compras, y Google usa cookies en los anuncios que aparecen en el sitio. Si lo permites, también usamos cookies de Meta y Pinterest para medir nuestros anuncios, y los anuncios de Google pueden ser personalizados.",
     link: "Política de Privacidad",
     recusar: "Rechazar",
     aceitar: "Aceptar",

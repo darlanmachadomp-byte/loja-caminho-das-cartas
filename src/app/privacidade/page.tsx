@@ -43,8 +43,8 @@ export default function PrivacidadePage() {
           </h1>
           <p className="text-xs text-muted mt-2">
             {isEs
-              ? "Última actualización: 19 de diciembre de 2026 · O Caminho das Cartas (ocaminhodascartas.com.br)"
-              : "Última atualização: 19 de dezembro de 2026 · O Caminho das Cartas (ocaminhodascartas.com.br)"}
+              ? "Última actualización: 27 de diciembre de 2026 · O Caminho das Cartas (ocaminhodascartas.com.br)"
+              : "Última atualização: 27 de dezembro de 2026 · O Caminho das Cartas (ocaminhodascartas.com.br)"}
           </p>
 
           {isEs ? (
@@ -126,7 +126,9 @@ export default function PrivacidadePage() {
                   <strong>Meta</strong> y <strong>Pinterest</strong> (medición de
                   anuncios mediante Pixel y Tag, solo si aceptas las cookies; al
                   comprar, Pinterest recibe tu correo en formato codificado
-                  irreversible para confirmar la venta).
+                  irreversible para confirmar la venta) y <strong>Google</strong>{" "}
+                  (anuncios de Google AdSense en los artículos y en las páginas
+                  de las cartas).
                 </p>
               </section>
 
@@ -138,14 +140,63 @@ export default function PrivacidadePage() {
                   Utilizamos la cookie <code>cdc_lang</code> para recordar tu
                   idioma (Portugués o Español), almacenamiento local del
                   navegador para mantener los e-books en tu bolsa de compras y
-                  cookies de medición de anuncios. Puedes desactivar las cookies
-                  en cualquier momento desde la configuración de tu navegador.
+                  cookies de medición y de anuncios. Puedes cambiar tu elección
+                  en el enlace &quot;Preferencias de cookies&quot; o desactivar las
+                  cookies desde la configuración de tu navegador.
                 </p>
               </section>
 
               <section>
                 <h2 className="font-display font-bold text-2xl text-ink mb-2">
-                  6. Tus derechos y contacto
+                  6. Anuncios de Google
+                </h2>
+                <p>
+                  Los artículos y las páginas de las cartas muestran anuncios de{" "}
+                  <strong>Google AdSense</strong>. Proveedores externos, incluido
+                  Google, usan cookies para mostrar anuncios según tus visitas
+                  anteriores a este sitio o a otros sitios. Las cookies de
+                  publicidad de Google permiten que Google y sus socios muestren
+                  anuncios según tus visitas a este sitio y a otros sitios de
+                  internet.
+                </p>
+                <p className="mt-3">
+                  Mientras no aceptes las cookies, pedimos a Google solo anuncios
+                  no personalizados. Puedes desactivar la publicidad personalizada
+                  en la{" "}
+                  <a
+                    href="https://www.google.com/settings/ads"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink font-semibold underline hover:text-violet"
+                  >
+                    Configuración de anuncios de Google
+                  </a>{" "}
+                  o, para cookies de otros proveedores, en{" "}
+                  <a
+                    href="https://www.aboutads.info/choices/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink font-semibold underline hover:text-violet"
+                  >
+                    aboutads.info/choices
+                  </a>
+                  . Más información en{" "}
+                  <a
+                    href="https://policies.google.com/technologies/partner-sites?hl=es"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink font-semibold underline hover:text-violet"
+                  >
+                    cómo usa Google la información de los sitios que usan sus
+                    servicios
+                  </a>
+                  .
+                </p>
+              </section>
+
+              <section>
+                <h2 className="font-display font-bold text-2xl text-ink mb-2">
+                  7. Tus derechos y contacto
                 </h2>
                 <p>
                   Puedes solicitar acceso, corrección o eliminación de tus datos
@@ -238,7 +289,8 @@ export default function PrivacidadePage() {
                   <strong>Pinterest</strong> (mensuração de anúncios via Pixel e
                   Tag, só se você aceitar os cookies; na compra, o Pinterest
                   recebe o seu e-mail em formato codificado irreversível para
-                  confirmar a venda).
+                  confirmar a venda) e <strong>Google</strong> (anúncios do
+                  Google AdSense nos artigos e nas páginas das cartas).
                 </p>
               </section>
 
@@ -250,14 +302,63 @@ export default function PrivacidadePage() {
                   Usamos o cookie <code>cdc_lang</code> para lembrar o idioma
                   escolhido (Português ou Espanhol), o armazenamento local do
                   navegador para manter os itens da sua sacola e cookies de
-                  mensuração de campanhas. Você pode gerenciar ou limpar cookies
-                  a qualquer momento nas configurações do seu navegador.
+                  mensuração de campanhas e de anúncios. Você pode mudar a sua
+                  escolha no link &quot;Preferências de cookies&quot; ou gerenciar e
+                  limpar cookies nas configurações do seu navegador.
                 </p>
               </section>
 
               <section>
                 <h2 className="font-display font-bold text-2xl text-ink mb-2">
-                  6. Seus direitos (LGPD) e contato
+                  6. Anúncios do Google
+                </h2>
+                <p>
+                  Os artigos e as páginas das cartas mostram anúncios do{" "}
+                  <strong>Google AdSense</strong>. Fornecedores terceiros,
+                  incluindo o Google, usam cookies para exibir anúncios com base
+                  nas suas visitas anteriores a este site ou a outros sites. Os
+                  cookies de publicidade do Google permitem que o Google e os
+                  parceiros dele exibam anúncios com base nas suas visitas a este
+                  site e a outros sites da internet.
+                </p>
+                <p className="mt-3">
+                  Enquanto você não aceitar os cookies, pedimos ao Google só
+                  anúncios não personalizados. Você pode desativar a publicidade
+                  personalizada nas{" "}
+                  <a
+                    href="https://www.google.com/settings/ads"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink font-semibold underline hover:text-violet"
+                  >
+                    Configurações de anúncios do Google
+                  </a>{" "}
+                  ou, para cookies de outros fornecedores, em{" "}
+                  <a
+                    href="https://www.aboutads.info/choices/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink font-semibold underline hover:text-violet"
+                  >
+                    aboutads.info/choices
+                  </a>
+                  . Saiba mais sobre{" "}
+                  <a
+                    href="https://policies.google.com/technologies/partner-sites?hl=pt-BR"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink font-semibold underline hover:text-violet"
+                  >
+                    como o Google usa as informações dos sites que usam os
+                    serviços dele
+                  </a>
+                  .
+                </p>
+              </section>
+
+              <section>
+                <h2 className="font-display font-bold text-2xl text-ink mb-2">
+                  7. Seus direitos (LGPD) e contato
                 </h2>
                 <p>
                   Em conformidade com a Lei Geral de Proteção de Dados (LGPD —
