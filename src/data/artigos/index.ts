@@ -5,10 +5,16 @@ import { depoisDoTermino } from "./depois-do-termino";
 import { ansiedadeComOFuturo } from "./ansiedade-com-o-futuro";
 import { mudancaDeEmprego } from "./mudanca-de-emprego";
 import { decisaoDificil } from "./decisao-dificil";
+import { banosDeAnoNuevo } from "./es/banos-de-ano-nuevo";
+import { banoDeRuda } from "./es/bano-de-ruda";
+import { banoDeRosasParaElAmor } from "./es/bano-de-rosas-para-el-amor";
+import { banosDeProsperidad } from "./es/banos-de-prosperidad";
 
 export type { Artigo, ArtigoResumo } from "./types";
 
 export const ARTIGOS_BASE = "/artigos";
+// Seção de artigos em espanhol
+export const ARTIGOS_BASE_ES = "/articulos";
 
 // Mais novos primeiro
 export const ARTIGOS: Artigo[] = [
@@ -20,13 +26,23 @@ export const ARTIGOS: Artigo[] = [
   numerologia2027,
 ];
 
-export const urlArtigo = (a: Artigo) => `${ARTIGOS_BASE}/${a.slug}`;
+// Artigos em espanhol (mais novos primeiro). São textos próprios, sem versão em português.
+export const ARTIGOS_ES: Artigo[] = [
+  banosDeAnoNuevo,
+  banoDeRuda,
+  banoDeRosasParaElAmor,
+  banosDeProsperidad,
+];
+
+export const urlArtigo = (a: Artigo) => `${a.lang === "es" ? ARTIGOS_BASE_ES : ARTIGOS_BASE}/${a.slug}`;
 
 export const findArtigo = (slug: string) => ARTIGOS.find((a) => a.slug === slug);
 
+export const findArtigoEs = (slug: string) => ARTIGOS_ES.find((a) => a.slug === slug);
+
 // Os artigos mais recentes, só com o que o card da página inicial precisa.
-export const ultimosArtigos = (quantos = 3): ArtigoResumo[] =>
-  [...ARTIGOS]
+export const ultimosArtigos = (quantos = 3, lang: "pt" | "es" = "pt"): ArtigoResumo[] =>
+  [...(lang === "es" ? ARTIGOS_ES : ARTIGOS)]
     .sort((a, b) => b.publicado.localeCompare(a.publicado))
     .slice(0, quantos)
     .map((a) => ({

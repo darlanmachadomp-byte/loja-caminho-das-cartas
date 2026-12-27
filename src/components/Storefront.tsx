@@ -35,7 +35,13 @@ import {
 
 const ALL = "Todos";
 
-export default function Storefront({ artigos = [] }: { artigos?: ArtigoResumo[] }) {
+export default function Storefront({
+  artigos = [],
+  artigosEs = [],
+}: {
+  artigos?: ArtigoResumo[];
+  artigosEs?: ArtigoResumo[];
+}) {
   const [lang, setLang] = useLang();
   const t = UI_TEXT[lang];
 
@@ -426,8 +432,8 @@ export default function Storefront({ artigos = [] }: { artigos?: ArtigoResumo[] 
         {/* ================= CARTA DO DIA (assinatura) ================= */}
         <CartaDoDia lang={lang} />
 
-        {/* ================= ÚLTIMOS ARTIGOS (só em português, como os artigos) ================= */}
-        {lang === "pt" && <UltimosArtigos artigos={artigos} />}
+        {/* ================= ÚLTIMOS ARTIGOS (cada idioma mostra os seus) ================= */}
+        {lang === "es" ? <UltimosArtigos artigos={artigosEs} lang="es" /> : <UltimosArtigos artigos={artigos} />}
 
         {/* ================= AVALIAÇÕES ================= */}
         {reviews.length > 0 && (

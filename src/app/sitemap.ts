@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { ALL_PRODUCTS } from "@/data/catalog";
 import { ARCANOS_BASE, TODOS_ARCANOS, menoresUrl, urlDe } from "@/data/arcanos";
-import { ARTIGOS, ARTIGOS_BASE, urlArtigo } from "@/data/artigos";
+import { ARTIGOS, ARTIGOS_BASE, ARTIGOS_BASE_ES, ARTIGOS_ES, urlArtigo } from "@/data/artigos";
 
 const BASE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.ocaminhodascartas.com.br"
@@ -64,14 +64,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...productUrls,
     ...arcanosUrls,
-    // Artigos (blog): por enquanto só em português
-    {
-      url: `${BASE_URL}${ARTIGOS_BASE}`,
+    // Artigos (blog): seção em português e seção em espanhol, com as duas listas ligadas.
+    // Cada artigo existe num idioma só, então os artigos não têm versão alternativa.
+    ...([ARTIGOS_BASE, ARTIGOS_BASE_ES] as const).map((base) => ({
+      url: `${BASE_URL}${base}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.7,
-    },
-    ...ARTIGOS.map((a) => ({
+      alternates: { languages: { "pt-BR": `${BASE_URL}${ARTIGOS_BASE}`, es: `${BASE_URL}${ARTIGOS_BASE_ES}` } },
+    })),
+    ...[...ARTIGOS, ...ARTIGOS_ES].map((a) => ({
       url: `${BASE_URL}${urlArtigo(a)}`,
       lastModified: new Date(`${a.atualizado}T12:00:00Z`),
       changeFrequency: "monthly" as const,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ArcanosShell from "@/components/arcanos/ArcanosShell";
 import { SITE_URL } from "@/data/arcanos";
-import { ARTIGOS, ARTIGOS_BASE, urlArtigo } from "@/data/artigos";
+import { ARTIGOS, ARTIGOS_BASE, ARTIGOS_BASE_ES, urlArtigo } from "@/data/artigos";
 
 const TITULO = "Artigos de Numerologia, Tarô e Espiritualidade";
 const DESCRICAO =
@@ -11,7 +11,14 @@ const DESCRICAO =
 export const metadata: Metadata = {
   title: { absolute: `${TITULO} | O Caminho das Cartas` },
   description: DESCRICAO,
-  alternates: { canonical: `${SITE_URL}${ARTIGOS_BASE}` },
+  alternates: {
+    canonical: `${SITE_URL}${ARTIGOS_BASE}`,
+    languages: {
+      "pt-BR": `${SITE_URL}${ARTIGOS_BASE}`,
+      es: `${SITE_URL}${ARTIGOS_BASE_ES}`,
+      "x-default": `${SITE_URL}${ARTIGOS_BASE}`,
+    },
+  },
   openGraph: {
     type: "website",
     url: `${SITE_URL}${ARTIGOS_BASE}`,

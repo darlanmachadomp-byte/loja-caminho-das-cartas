@@ -3,6 +3,8 @@ import type { ComponentType } from "react";
 // Um artigo do blog (seção /artigos). O texto fica no componente Corpo,
 // renderizado no servidor, para o Google ler tudo no HTML.
 export type Artigo = {
+  // Idioma do artigo: português (padrão, seção /artigos) ou espanhol (seção /articulos)
+  lang?: "pt" | "es";
   slug: string;
   categoria: string;
   // Título da aba e do Google (até ~60 caracteres)
