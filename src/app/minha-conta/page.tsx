@@ -254,7 +254,7 @@ export default function MinhaContaPage() {
               {/* Menu: no celular, uma fila que rola de lado; no computador, uma coluna fixa.
                   No computador a caixa tem raio 32 e respiro 8, então os itens ficam com raio 24. */}
               <nav aria-label={t.menuConta} className="-mx-4 md:sticky md:top-8 md:mx-0 md:w-60 md:shrink-0">
-                <ul className="flex gap-2 overflow-x-auto px-4 pb-2 md:flex-col md:gap-1 md:overflow-visible md:rounded-[32px] md:border md:border-line md:bg-card md:p-2">
+                <ul className="no-scrollbar flex gap-2 overflow-x-auto px-4 md:flex-col md:gap-1 md:overflow-visible md:rounded-[32px] md:border md:border-line md:bg-card md:p-2">
                   {ABAS.map((a) => (
                     <li key={a} className="shrink-0">
                       <button
