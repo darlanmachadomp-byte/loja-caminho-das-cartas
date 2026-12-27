@@ -4,6 +4,8 @@ import MetaPixel from "@/components/MetaPixel";
 import PinterestTag from "@/components/PinterestTag";
 import AvisoCookies from "@/components/AvisoCookies";
 import BotaoInstagram from "@/components/BotaoInstagram";
+import AdSenseConsentimento from "@/components/AdSenseConsentimento";
+import { ADSENSE_CONSENTIMENTO_INICIAL, ADSENSE_SRC } from "@/lib/adsense";
 import { Analytics } from "@vercel/analytics/next";
 import { lojaJsonLd } from "@/lib/lojaJsonLd";
 import "./globals.css";
@@ -47,6 +49,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={jakarta.variable}>
+      <head>
+        {/* Google AdSense: anúncios não personalizados até a pessoa aceitar os cookies */}
+        <script dangerouslySetInnerHTML={{ __html: ADSENSE_CONSENTIMENTO_INICIAL }} />
+        <script async src={ADSENSE_SRC} crossOrigin="anonymous" />
+      </head>
       <body className="font-sans antialiased bg-paper text-ink">
         <script
           type="application/ld+json"
@@ -57,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AvisoCookies />
         <MetaPixel />
         <PinterestTag />
+        <AdSenseConsentimento />
         <Analytics />
       </body>
     </html>
