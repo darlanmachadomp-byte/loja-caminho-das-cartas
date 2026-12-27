@@ -1,4 +1,5 @@
 import type { Artigo, ArtigoResumo } from "./types";
+import { visionBoard2027 } from "./vision-board-2027";
 import { numerologia2027 } from "./numerologia-2027";
 import { arcanoRegente2027 } from "./arcano-regente-2027";
 import { depoisDoTermino } from "./depois-do-termino";
@@ -12,6 +13,7 @@ export const ARTIGOS_BASE = "/artigos";
 
 // Mais novos primeiro
 export const ARTIGOS: Artigo[] = [
+  visionBoard2027,
   decisaoDificil,
   mudancaDeEmprego,
   ansiedadeComOFuturo,
