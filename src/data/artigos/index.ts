@@ -1,4 +1,5 @@
 import type { Artigo, ArtigoResumo } from "./types";
+import { oImperadorNoAmorTarot } from "./o-imperador-no-amor-tarot";
 import { cartasDaCorteTarot } from "./cartas-da-corte-tarot";
 import { cartaPessoal2027 } from "./carta-pessoal-2027";
 import { tiragemAnoNovo2027 } from "./tiragem-ano-novo-2027";
@@ -23,6 +24,7 @@ export const ARTIGOS_BASE_ES = "/articulos";
 
 // Mais novos primeiro
 export const ARTIGOS: Artigo[] = [
+  oImperadorNoAmorTarot,
   cartasDaCorteTarot,
   cartaPessoal2027,
   tiragemAnoNovo2027,
