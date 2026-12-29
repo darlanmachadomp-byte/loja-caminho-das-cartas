@@ -31,8 +31,13 @@ function linkPadrao(asin: string) {
   return `https://www.amazon.com.br/dp/${asin}?tag=${encodeURIComponent(partnerTag())}`;
 }
 
+// Capa de reserva (catálogo da livraria pelo ISBN) quando a API da Amazon não manda imagem
+function capaReserva(asin: string) {
+  return { url: `/api/capa-livro/${asin}`, largura: 400, altura: 600 };
+}
+
 function fallback(): LivrosAmazonResultado {
-  return { livros: LIVROS_AMAZON.map((l) => ({ ...l, link: linkPadrao(l.asin) })) };
+  return { livros: LIVROS_AMAZON.map((l) => ({ ...l, link: linkPadrao(l.asin), capa: capaReserva(l.asin) })) };
 }
 
 type Money = { amount?: number; currency?: string; displayAmount?: string };
@@ -58,7 +63,7 @@ type ItemApi = {
 const brl = (v: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
 
 function montarLivro(base: (typeof LIVROS_AMAZON)[number], item?: ItemApi): LivroAmazon {
-  const livro: LivroAmazon = { ...base, link: linkPadrao(base.asin) };
+  const livro: LivroAmazon = { ...base, link: linkPadrao(base.asin), capa: capaReserva(base.asin) };
   if (!item) return livro;
 
   if (item.detailPageURL?.startsWith("https://www.amazon.com.br/")) livro.link = item.detailPageURL;
