@@ -28,7 +28,7 @@ export default function SiteFooter({ lang, homeHref = "" }: { lang: Lang; homeHr
               <li><Link href={lang === "es" ? "/significado-de-las-cartas" : "/significado-das-cartas"} className="text-white hover:text-amber transition-colors">{t.navSignificado}</Link></li>
               <li><Link href={lang === "es" ? "/significado-de-las-cartas/arcanos-menores" : "/significado-das-cartas/arcanos-menores"} className="text-white hover:text-amber transition-colors">{t.navMenores}</Link></li>
               <li><Link href={lang === "es" ? "/articulos" : "/artigos"} className="text-white hover:text-amber transition-colors">{t.navArtigos}</Link></li>
-              {lang !== "es" && <li><Link href="/livros-recomendados" className="text-white hover:text-amber transition-colors">Livros recomendados</Link></li>}
+              {lang !== "es" && <li><Link href="/livros-recomendados" className="text-white hover:text-amber transition-colors">Livros e baralhos</Link></li>}
               <li><Link href="/minha-conta" className="text-white hover:text-amber transition-colors">{t.minhaConta}</Link></li>
             </ul>
           </div>

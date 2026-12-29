@@ -23,6 +23,7 @@ import CartaDoDia from "@/components/CartaDoDia";
 import UltimosArtigos from "@/components/artigos/UltimosArtigos";
 import type { ArtigoResumo } from "@/data/artigos/types";
 import LivrosAmazonSecao from "@/components/livros/LivrosAmazonSecao";
+import { ControlesVitrine, Vitrine, useModoVitrine } from "@/components/Vitrine";
 import type { LivrosAmazonResultado } from "@/data/livrosAmazon";
 import {
   ArrowIcon,
@@ -59,6 +60,7 @@ export default function Storefront({
   const [cartOpen, setCartOpen] = useState(false);
   const [loadingCheckout, setLoadingCheckout] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [modoVitrine, setModoVitrine] = useModoVitrine();
 
   useEffect(() => {
     setActiveCat(ALL);
@@ -267,7 +269,8 @@ export default function Storefront({
               </form>
             </div>
 
-            <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap" role="tablist">
+            <div className="flex items-center gap-4">
+            <div className="flex-1 min-w-0 flex gap-2 overflow-x-auto no-scrollbar -ml-4 pl-4 sm:ml-0 sm:pl-0 sm:flex-wrap" role="tablist">
               {[ALL, ...categories.map((c) => c.cat)].map((cat) => {
                 const active = activeCat === cat;
                 return (
@@ -287,8 +290,10 @@ export default function Storefront({
                 );
               })}
             </div>
+            <ControlesVitrine modo={modoVitrine} onModo={setModoVitrine} trilhoId="grade" rotulo="os e-books" />
+            </div>
 
-            <div id="grade" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 scroll-mt-24">
+            <Vitrine modo={modoVitrine} id="grade" className="scroll-mt-24">
               {filteredBooks.map((book) => {
                 const inCart = cartIds.includes(book.id);
                 return (
@@ -349,7 +354,7 @@ export default function Storefront({
               })}
 
               {showComboCard && (
-                <article className={`${filteredBooks.length % 2 === 1 ? "col-span-1" : "col-span-2"} ${filteredBooks.length % 4 === 0 ? "lg:hidden" : ""} lg:col-span-1 flex flex-col justify-between gap-6 rounded-2xl bg-ink p-4 sm:p-6 overflow-hidden`}>
+                <article className={`${modoVitrine === "carrossel" ? "" : `${filteredBooks.length % 2 === 1 ? "col-span-1" : "col-span-2"} ${filteredBooks.length % 4 === 0 ? "lg:hidden" : ""} lg:col-span-1`} flex flex-col justify-between gap-6 rounded-2xl bg-ink p-4 sm:p-6 overflow-hidden`}>
                   <div className="flex flex-col gap-4">
                     <span className="inline-flex items-center self-start min-h-6 py-1 px-3 rounded bg-amber text-ink text-xs font-bold leading-tight">
                       {t.melhorCustoBeneficio}
@@ -390,7 +395,7 @@ export default function Storefront({
                   </div>
                 </article>
               )}
-            </div>
+            </Vitrine>
 
             {filteredBooks.length === 0 && (
               <div className="flex flex-col items-center gap-4 py-16 text-center">

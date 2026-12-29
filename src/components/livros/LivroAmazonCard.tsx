@@ -3,6 +3,7 @@ import type { LivroAmazon } from "@/data/livrosAmazon";
 // Card de livro da Amazon no mesmo formato dos cards de produto da loja.
 // Card com raio 16px e etiqueta a 16px da borda com raio 4px: o raio de dentro acompanha o de fora.
 export default function LivroAmazonCard({ livro, mostrarNota = false }: { livro: LivroAmazon; mostrarNota?: boolean }) {
+  const ehBaralho = livro.tipo === "baralho";
   const linkProps = {
     href: livro.link,
     target: "_blank",
@@ -27,7 +28,7 @@ export default function LivroAmazonCard({ livro, mostrarNota = false }: { livro:
             src={livro.capa.url}
             width={livro.capa.largura}
             height={livro.capa.altura}
-            alt={`Capa do livro ${livro.titulo}, de ${livro.autor}`}
+            alt={`Capa ${ehBaralho ? "do baralho" : "do livro"} ${livro.titulo}, de ${livro.autor}`}
             loading="lazy"
             decoding="async"
             className="book-frame w-[72%] h-auto max-h-full object-contain object-top shadow-book transition-transform duration-300"
@@ -36,7 +37,7 @@ export default function LivroAmazonCard({ livro, mostrarNota = false }: { livro:
           // Sem resposta da API: capa tipográfica, sem imagem da Amazon
           <span
             role="img"
-            aria-label={`Livro ${livro.titulo}, de ${livro.autor}`}
+            aria-label={`${ehBaralho ? "Baralho" : "Livro"} ${livro.titulo}, de ${livro.autor}`}
             className="book-frame w-[72%] aspect-[2/3] shrink-0 flex flex-col justify-between gap-4 rounded-sm bg-ink p-4 shadow-book transition-transform duration-300"
           >
             <span className="font-display font-bold text-sm sm:text-base leading-snug text-amber line-clamp-5">{livro.titulo}</span>
@@ -46,7 +47,7 @@ export default function LivroAmazonCard({ livro, mostrarNota = false }: { livro:
       </a>
       <div className="flex flex-col gap-4 p-4 sm:p-6 flex-1">
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-bold tracking-[0.08em] uppercase text-violet">Livro · Amazon</span>
+          <span className="text-xs font-bold tracking-[0.08em] uppercase text-violet">{ehBaralho ? "Baralho" : "Livro"} · Amazon</span>
           <a {...linkProps} className="font-display font-bold text-base sm:text-lg leading-snug text-ink hover:text-violet transition-colors line-clamp-3">
             {livro.titulo}
           </a>

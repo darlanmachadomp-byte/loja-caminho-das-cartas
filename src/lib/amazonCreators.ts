@@ -1,7 +1,9 @@
 import { unstable_cache } from "next/cache";
 import {
   AMAZON_PARTNER_TAG_PADRAO,
+  BARALHOS_AMAZON,
   LIVROS_AMAZON,
+  TODOS_AMAZON,
   type LivroAmazon,
   type LivrosAmazonResultado,
 } from "@/data/livrosAmazon";
@@ -37,7 +39,8 @@ function capaReserva(asin: string) {
 }
 
 function fallback(): LivrosAmazonResultado {
-  return { livros: LIVROS_AMAZON.map((l) => ({ ...l, link: linkPadrao(l.asin), capa: capaReserva(l.asin) })) };
+  const montar = (l: (typeof TODOS_AMAZON)[number]) => ({ ...l, link: linkPadrao(l.asin), capa: capaReserva(l.asin) });
+  return { livros: LIVROS_AMAZON.map(montar), baralhos: BARALHOS_AMAZON.map(montar) };
 }
 
 type Money = { amount?: number; currency?: string; displayAmount?: string };
@@ -62,7 +65,7 @@ type ItemApi = {
 
 const brl = (v: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
 
-function montarLivro(base: (typeof LIVROS_AMAZON)[number], item?: ItemApi): LivroAmazon {
+function montarLivro(base: (typeof TODOS_AMAZON)[number], item?: ItemApi): LivroAmazon {
   const livro: LivroAmazon = { ...base, link: linkPadrao(base.asin), capa: capaReserva(base.asin) };
   if (!item) return livro;
 
@@ -124,7 +127,7 @@ async function lerDaApi(): Promise<LivrosAmazonResultado> {
     const { access_token } = (await tokenRes.json()) as { access_token?: string };
     if (!access_token) return fallback();
 
-    const asins = LIVROS_AMAZON.map((l) => l.asin);
+    const asins = TODOS_AMAZON.map((l) => l.asin);
     const itens = new Map<string, ItemApi>();
     for (let i = 0; i < asins.length; i += 10) {
       const res = await fetch(API_URL, {
@@ -161,6 +164,7 @@ async function lerDaApi(): Promise<LivrosAmazonResultado> {
 
     return {
       livros: LIVROS_AMAZON.map((base) => montarLivro(base, itens.get(base.asin))),
+      baralhos: BARALHOS_AMAZON.map((base) => montarLivro(base, itens.get(base.asin))),
       atualizadoEm: new Date().toISOString(),
     };
   } catch (err) {
@@ -170,4 +174,4 @@ async function lerDaApi(): Promise<LivrosAmazonResultado> {
 }
 
 // Uma leitura por hora no máximo; a página reaproveita o resultado nesse intervalo.
-export const livrosAmazon = unstable_cache(lerDaApi, ["livros-amazon-v2"], { revalidate: 3600 });
+export const livrosAmazon = unstable_cache(lerDaApi, ["livros-amazon-v3"], { revalidate: 3600 });

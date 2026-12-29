@@ -9,6 +9,7 @@ export const AVISO_ASSOCIADO = "Como Associado da Amazon, ganho com compras qual
 
 export type LivroAmazonBase = {
   asin: string;
+  tipo?: "livro" | "baralho";
   titulo: string;
   autor: string;
   /** Por que recomendamos, em uma frase (texto nosso) */
@@ -66,6 +67,68 @@ export const LIVROS_AMAZON: LivroAmazonBase[] = [
   },
 ];
 
+// Baralhos de tarô (caixa com cartas e livreto). Mesma lógica dos livros.
+export const BARALHOS_AMAZON: LivroAmazonBase[] = [
+  {
+    asin: "658717325X",
+    tipo: "baralho",
+    titulo: "Tarô Waite Edição Especial",
+    autor: "Arthur Edward Waite e Pamela Colman Smith",
+    nota: "O Rider-Waite clássico, com livro ilustrado para a leitura intuitiva.",
+  },
+  {
+    asin: "8531523184",
+    tipo: "baralho",
+    titulo: "O Tarô Original Waite-Smith 1909",
+    autor: "Arthur Edward Waite e Pamela Colman Smith",
+    nota: "As 78 cartas com as cores da primeira edição, em caixa com livro.",
+  },
+  {
+    asin: "8531521173",
+    tipo: "baralho",
+    titulo: "O Tarô de Marselha",
+    autor: "Carlos Godo",
+    nota: "O Marselha tradicional, em caixa com 78 cartas e livro de apoio.",
+  },
+  {
+    asin: "8537001686",
+    tipo: "baralho",
+    titulo: "O Tarô Mitológico",
+    autor: "Juliet Sharman-Burke e Liz Greene",
+    nota: "Os arcanos contados pelos mitos gregos, com livro e cartas.",
+  },
+  {
+    asin: "8531522633",
+    tipo: "baralho",
+    titulo: "Tarô Arquetípico",
+    autor: "André Mantovanni e Cristina Martoni",
+    nota: "Baralho de autores brasileiros, com foco nos arquétipos de cada carta.",
+  },
+  {
+    asin: "6557361902",
+    tipo: "baralho",
+    titulo: "O Tarô Zen de Osho",
+    autor: "Osho",
+    nota: "Um tarô de autoconhecimento, com imagens e leituras próprias.",
+  },
+  {
+    asin: "8531523249",
+    tipo: "baralho",
+    titulo: "Tarô Mágico dos Gatos",
+    autor: "Catherine Davidson",
+    nota: "As cartas do Rider-Waite reimaginadas com gatos, para quem ama os bichanos.",
+  },
+  {
+    asin: "8531523982",
+    tipo: "baralho",
+    titulo: "Tarô do Jardim da Bruxa",
+    autor: "Sasha Graham e Natasa Ilincic",
+    nota: "Baralho ilustrado com flores e ervas, em caixa com livro.",
+  },
+];
+
+export const TODOS_AMAZON: LivroAmazonBase[] = [...LIVROS_AMAZON, ...BARALHOS_AMAZON];
+
 export type CapaLivro = { url: string; largura: number; altura: number };
 
 export type LivroAmazon = LivroAmazonBase & {
@@ -79,6 +142,7 @@ export type LivroAmazon = LivroAmazonBase & {
 
 export type LivrosAmazonResultado = {
   livros: LivroAmazon[];
+  baralhos: LivroAmazon[];
   /** ISO da última leitura na API; vazio quando a API não respondeu */
   atualizadoEm?: string;
 };
