@@ -269,7 +269,7 @@ export default function Storefront({
               </form>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-start gap-4">
             <div className="flex-1 min-w-0 flex gap-2 overflow-x-auto no-scrollbar -ml-4 pl-4 sm:ml-0 sm:pl-0 sm:flex-wrap" role="tablist">
               {[ALL, ...categories.map((c) => c.cat)].map((cat) => {
                 const active = activeCat === cat;
