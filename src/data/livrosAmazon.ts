@@ -36,10 +36,10 @@ export const LIVROS_AMAZON: LivroAmazonBase[] = [
     nota: "Referência com os significados dos 78 arcanos e muitas tiragens prontas.",
   },
   {
-    asin: "8531518172",
-    titulo: "Tarô Claro e Simples",
-    autor: "Josephine Ellershaw",
-    nota: "Método direto para aprender a ler e a combinar as cartas na prática.",
+    asin: "6587905404",
+    titulo: "Curso Completo de Tarô",
+    autor: "Nei Naiff",
+    nota: "Curso em lições do tarólogo brasileiro Nei Naiff, com exercícios para praticar.",
   },
   {
     asin: "8563137743",
