@@ -27,7 +27,7 @@ export default function LivrosAmazonSecao({ dados }: { dados?: LivrosAmazonResul
               Os livros e baralhos de tarô que indicamos para estudar e jogar, com entrega pela Amazon.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-4 lg:shrink-0">
             <Link
               href={LIVROS_BASE}
               className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-line bg-card text-sm font-semibold text-ink hover:border-violet hover:text-violet transition-colors"
