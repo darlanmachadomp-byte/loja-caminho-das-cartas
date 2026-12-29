@@ -22,6 +22,8 @@ import SiteFooter from "@/components/SiteFooter";
 import CartaDoDia from "@/components/CartaDoDia";
 import UltimosArtigos from "@/components/artigos/UltimosArtigos";
 import type { ArtigoResumo } from "@/data/artigos/types";
+import LivrosAmazonSecao from "@/components/livros/LivrosAmazonSecao";
+import type { LivrosAmazonResultado } from "@/data/livrosAmazon";
 import {
   ArrowIcon,
   BagIcon,
@@ -38,9 +40,11 @@ const ALL = "Todos";
 export default function Storefront({
   artigos = [],
   artigosEs = [],
+  livros,
 }: {
   artigos?: ArtigoResumo[];
   artigosEs?: ArtigoResumo[];
+  livros?: LivrosAmazonResultado;
 }) {
   const [lang, setLang] = useLang();
   const t = UI_TEXT[lang];
@@ -402,6 +406,9 @@ export default function Storefront({
             )}
           </div>
         </section>
+
+        {/* ================= LIVROS DA AMAZON (afiliado, só em português) ================= */}
+        {lang === "pt" && <LivrosAmazonSecao dados={livros} />}
 
         {/* ================= COMO FUNCIONA ================= */}
         <section id="como-funciona" className="bg-card border-y border-line">

@@ -81,6 +81,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${BASE_URL}${a.imagem.srcJpg}`],
     })),
     {
+      url: `${BASE_URL}/livros-recomendados`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    {
       url: `${BASE_URL}/privacidade`,
       lastModified: now,
       changeFrequency: "monthly",
