@@ -138,15 +138,18 @@ async function lerDaApi(): Promise<LivrosAmazonResultado> {
         }),
         cache: "no-store",
       });
-      const dados = (await res.json().catch(() => ({}))) as {
-        itemResults?: { items?: ItemApi[] };
-        errors?: { code?: string; message?: string }[];
-      };
+      const texto = await res.text();
       if (!res.ok) {
-        const e = dados.errors?.[0];
-        console.error(`[amazon] getItems recusado (${res.status}): ${e?.code || "sem código"} ${e?.message || ""}`);
+        // A resposta de erro da Amazon não traz credenciais; registramos o começo dela para diagnóstico
+        console.error(
+          `[amazon] getItems recusado (${res.status}) tag=${partnerTag()} versao=${versao}: ${texto.replace(/\s+/g, " ").slice(0, 400)}`
+        );
         return fallback();
       }
+      let dados: { itemResults?: { items?: ItemApi[] }; errors?: { code?: string; message?: string }[] } = {};
+      try {
+        dados = JSON.parse(texto);
+      } catch {}
       for (const e of dados.errors || []) console.warn(`[amazon] item com erro: ${e.code} ${e.message}`);
       for (const it of dados.itemResults?.items || []) if (it.asin) itens.set(it.asin, it);
     }
@@ -162,4 +165,4 @@ async function lerDaApi(): Promise<LivrosAmazonResultado> {
 }
 
 // Uma leitura por hora no máximo; a página reaproveita o resultado nesse intervalo.
-export const livrosAmazon = unstable_cache(lerDaApi, ["livros-amazon-v1"], { revalidate: 3600 });
+export const livrosAmazon = unstable_cache(lerDaApi, ["livros-amazon-v2"], { revalidate: 3600 });
